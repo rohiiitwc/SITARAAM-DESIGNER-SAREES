@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", "Lato", system-ui, sans-serif;
+  --color-maroon: #641B2E;
+  --color-burgundy: #800020;
+  --color-gold: #C6A15B;
+  --color-cream: #FFF8EA;
+  --color-ivory: #F8F1E5;
+  --color-deepgreen: #234B38;
+  --color-darkbrown: #38251D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF8EA;
+    color: #38251D;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Native <dialog> modal scroll containment & backdrop (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(56, 37, 29, 0.58);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.zari-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C6A15B 25%, #641B2E 50%, #C6A15B 75%, transparent);
+}
+
+.heritage-pattern {
+  background-image:
+    radial-gradient(rgba(198, 161, 91, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(100, 27, 46, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.glass-cream {
+  background: rgba(255, 248, 234, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-maroon {
+  background: rgba(100, 27, 46, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.arch-frame {
+  border-radius: 9999px 9999px 1.25rem 1.25rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sectionOpen {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes zariSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-section-open {
+  animation: sectionOpen 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-zari-sweep {
+  animation: zariSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Luxury Range Slider */
+input[type="range"].sitaraam-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #641B2E 0%,
+    #641B2E var(--range-progress, 100%),
+    rgba(198, 161, 91, 0.35) var(--range-progress, 100%),
+    rgba(198, 161, 91, 0.35) 100%
+  );
+  cursor: pointer;
+}
+
+input[type="range"].sitaraam-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #641B2E;
+  border: 2px solid #C6A15B;
+  box-shadow: 0 2px 6px rgba(56, 37, 29, 0.28);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].sitaraam-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 3px 10px rgba(100, 27, 46, 0.35);
+}
+
+input[type="range"].sitaraam-range:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.18);
+}
+
+input[type="range"].sitaraam-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #641B2E;
+  border: 2px solid #C6A15B;
+  box-shadow: 0 2px 6px rgba(56, 37, 29, 0.28);
+  cursor: grab;
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-server/
+data/
+.env
+.env.local
+.env.*.local
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
