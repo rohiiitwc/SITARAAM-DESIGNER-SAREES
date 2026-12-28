@@ -124,6 +124,29 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     refreshSiteData();
   }, [refreshUser, refreshSiteData]);
 
+  // Sync cart, wishlist, and auth across browser tabs (e.g. UPI payment tab)
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === CART_KEY) {
+        try {
+          setCart(JSON.parse(e.newValue || '[]'));
+        } catch {
+          setCart([]);
+        }
+      } else if (e.key === WISHLIST_KEY) {
+        try {
+          setWishlist(JSON.parse(e.newValue || '[]'));
+        } catch {
+          setWishlist([]);
+        }
+      } else if (e.key === 'sitaraam_token') {
+        refreshUser();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [refreshUser]);
+
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }, [cart]);

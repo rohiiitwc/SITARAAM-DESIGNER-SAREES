@@ -170,7 +170,9 @@ router.put('/products/:id', (req, res) => {
     String(b.occasion).trim(),
     String(b.care_instructions || 'Dry clean only.').trim(),
     Number(b.stock ?? 0),
-    JSON.stringify(Array.isArray(b.images) ? b.images : []),
+    JSON.stringify(
+      Array.isArray(b.images) && b.images.length > 0 ? b.images : ['/images/saree-kanjivaram-maroon.jpg']
+    ),
     b.is_new_arrival ? 1 : 0,
     b.is_best_seller ? 1 : 0,
     b.offers ? String(b.offers).trim() : null,

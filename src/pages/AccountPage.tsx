@@ -17,6 +17,7 @@ export function AccountPage() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [profileMsg, setProfileMsg] = useState('');
+  const [accountError, setAccountError] = useState('');
 
   const [newAddr, setNewAddr] = useState({
     full_name: '',
@@ -45,27 +46,42 @@ export function AccountPage() {
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setProfileMsg('');
-    await apiFetch('/api/auth/profile', {
-      method: 'PUT',
-      body: JSON.stringify({ name, phone }),
-    });
-    await refreshUser();
-    setProfileMsg('Profile updated.');
+    setAccountError('');
+    try {
+      await apiFetch('/api/auth/profile', {
+        method: 'PUT',
+        body: JSON.stringify({ name, phone }),
+      });
+      await refreshUser();
+      setProfileMsg('Profile updated.');
+    } catch (err) {
+      setAccountError(err instanceof Error ? err.message : 'Unable to update profile.');
+    }
   };
 
   const addAddress = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await apiFetch<{ address: Address }>('/api/auth/addresses', {
-      method: 'POST',
-      body: JSON.stringify(newAddr),
-    });
-    setAddresses((prev) => [res.address, ...prev]);
-    setNewAddr({ full_name: '', phone: '', address_line: '', city: '', state: 'Tamil Nadu', pincode: '' });
+    setAccountError('');
+    try {
+      const res = await apiFetch<{ address: Address }>('/api/auth/addresses', {
+        method: 'POST',
+        body: JSON.stringify(newAddr),
+      });
+      setAddresses((prev) => [res.address, ...prev]);
+      setNewAddr({ full_name: '', phone: '', address_line: '', city: '', state: 'Tamil Nadu', pincode: '' });
+    } catch (err) {
+      setAccountError(err instanceof Error ? err.message : 'Unable to save address.');
+    }
   };
 
   const deleteAddress = async (id: number) => {
-    await apiFetch(`/api/auth/addresses/${id}`, { method: 'DELETE' });
-    setAddresses((prev) => prev.filter((a) => a.id !== id));
+    setAccountError('');
+    try {
+      await apiFetch(`/api/auth/addresses/${id}`, { method: 'DELETE' });
+      setAddresses((prev) => prev.filter((a) => a.id !== id));
+    } catch (err) {
+      setAccountError(err instanceof Error ? err.message : 'Unable to delete address.');
+    }
   };
 
   return (
@@ -98,6 +114,11 @@ export function AccountPage() {
       </div>
 
       {/* Tabs */}
+      {accountError && (
+        <p role="alert" className="text-xs text-[#800020] bg-[#800020]/10 p-3 rounded-lg">
+          {accountError}
+        </p>
+      )}
       <div className="flex flex-wrap gap-2">
         {[
           { id: 'orders', label: 'Order History', icon: Package },

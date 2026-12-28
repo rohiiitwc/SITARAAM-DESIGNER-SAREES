@@ -61,6 +61,8 @@ export function CheckoutPage() {
           setPaymentMethod('UPI');
         } else if (cfg.codEnabled) {
           setPaymentMethod('COD');
+        } else {
+          setPaymentMethod('UPI');
         }
       })
       .catch(() => {});

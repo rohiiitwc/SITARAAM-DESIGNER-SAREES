@@ -92,6 +92,8 @@ export function CatalogPage() {
     };
   }, [q, category, fabric, color, occasion, maxPrice, sort, isNew, isBestSeller]);
 
+  const activeCategory = categories.find((c) => c.slug === category);
+
   const sectionBanner = isNew
     ? {
         eyebrow: 'Just Arrived · Fresh From the Loom',
@@ -105,6 +107,13 @@ export function CatalogPage() {
         title: 'Best-Selling Sarees',
         subtitle: 'Timeless weaves loved for weddings, receptions, and auspicious celebrations.',
         image: '/images/saree-pattu-green.jpg',
+      }
+    : activeCategory
+    ? {
+        eyebrow: 'SITARAAM CATEGORY',
+        title: activeCategory.name,
+        subtitle: activeCategory.description || 'Curated traditional Indian sarees for timeless elegance.',
+        image: activeCategory.image_url,
       }
     : {
         eyebrow: 'SITARAAM COLLECTION',
