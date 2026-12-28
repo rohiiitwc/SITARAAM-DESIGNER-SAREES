@@ -59,7 +59,7 @@ const EMPTY_PROD_FORM = {
 };
 
 export function AdminDashboardPage() {
-  const { user, authLoading, categories, settings, testimonials, refreshSiteData } = useStore();
+  const { user, authLoading, categories, settings, testimonials, refreshSiteData, applySettingsLocally } = useStore();
   const navigate = useNavigate();
 
   const [tab, setTab] = useState<Tab>('overview');
@@ -253,6 +253,7 @@ export function AdminDashboardPage() {
     e.preventDefault();
     try {
       await apiFetch('/api/admin/settings', { method: 'PUT', body: JSON.stringify(cmsForm) });
+      applySettingsLocally(cmsForm);
       await refreshSiteData();
       showNotice('Website content & settings saved.');
     } catch (err) {

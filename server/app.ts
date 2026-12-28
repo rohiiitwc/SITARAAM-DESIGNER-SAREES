@@ -18,6 +18,12 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
 
+// Prevent CDN/browser caching on dynamic API responses
+app.use('/api', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  next();
+});
+
 // Serve uploaded images and public assets locally
 app.use('/uploads', express.static(path.resolve(process.cwd(), 'public', 'uploads')));
 app.use('/images', express.static(path.resolve(process.cwd(), 'public', 'images')));

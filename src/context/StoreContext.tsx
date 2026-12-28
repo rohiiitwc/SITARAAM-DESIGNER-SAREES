@@ -34,6 +34,7 @@ interface StoreContextValue {
   settings: SiteSettings;
   testimonials: Testimonial[];
   refreshSiteData: () => Promise<void>;
+  applySettingsLocally: (next: SiteSettings) => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -90,8 +91,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const refreshSiteData = useCallback(async () => {
     try {
       const [catRes, siteRes] = await Promise.all([
-        apiFetch<{ categories: Category[] }>('/api/categories'),
-        apiFetch<{ settings: SiteSettings; testimonials: Testimonial[] }>('/api/site'),
+        apiFetch<{ categories: Category[] }>('/api/categories', { cache: 'no-store' }),
+        apiFetch<{ settings: SiteSettings; testimonials: Testimonial[] }>('/api/site', { cache: 'no-store' }),
       ]);
       setCategories(catRes.categories);
       setSettings((prev) => ({ ...prev, ...siteRes.settings }));
@@ -99,6 +100,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // keep defaults if offline
     }
+  }, []);
+
+  const applySettingsLocally = useCallback((next: SiteSettings) => {
+    setSettings((prev) => ({ ...prev, ...next }));
   }, []);
 
   const refreshUser = useCallback(async () => {
@@ -265,6 +270,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         settings,
         testimonials,
         refreshSiteData,
+        applySettingsLocally,
       }}
     >
       {children}
