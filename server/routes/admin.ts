@@ -9,29 +9,36 @@ import { requireAuth, requireAdmin } from '../auth.js';
 const router = Router();
 router.use(requireAuth, requireAdmin);
 
-const uploadDir = process.env.VERCEL
+const isVercel = Boolean(process.env.VERCEL);
+const uploadDir = isVercel
   ? path.join(os.tmpdir(), 'sitaraam-uploads')
   : path.resolve(process.cwd(), 'public', 'uploads');
-if (!fs.existsSync(uploadDir)) {
+if (!isVercel && !fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadDir),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
-    cb(null, `sitaraam-${Date.now()}-${Math.round(Math.random() * 1e6)}${ext}`);
-  },
-});
+const storage = isVercel
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (_req, _file, cb) => cb(null, uploadDir),
+      filename: (_req, file, cb) => {
+        const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
+        cb(null, `sitaraam-${Date.now()}-${Math.round(Math.random() * 1e6)}${ext}`);
+      },
+    });
 
 const upload = multer({
   storage,
-  limits: { fileSize: 8 * 1024 * 1024 },
+  limits: { fileSize: 5 * 1024 * 1024 },
 });
 
 router.post('/upload', upload.array('images', 8), (req, res) => {
   const files = (req.files as Express.Multer.File[]) || [];
-  const urls = files.map((f) => `/uploads/${f.filename}`);
+  const urls = files.map((f) =>
+    isVercel && f.buffer
+      ? `data:${f.mimetype};base64,${f.buffer.toString('base64')}`
+      : `/uploads/${f.filename}`
+  );
   res.json({ urls });
 });
 
@@ -255,8 +262,9 @@ router.put('/orders/:id', (req, res) => {
     }
   }
 
-  const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(id);
-  res.json({ order });
+  const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(id) as Record<string, unknown>;
+  const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(id);
+  res.json({ order: { ...order, items } });
 });
 
 // Customers Management
