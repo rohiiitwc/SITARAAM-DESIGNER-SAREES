@@ -34,12 +34,12 @@ export function WelcomeScreen() {
     >
       {phase === 'plaque' ? (
         <div className="w-full max-w-4xl flex flex-col items-center gap-7 animate-fade-in">
-          {/* Welcome Plaque */}
-          <div className="w-full rounded-3xl bg-[#F8F1E5] p-6 sm:p-10 shadow-xl relative">
+          {/* Open Heritage Welcome Layout (no boxes) */}
+          <div className="w-full p-2 sm:p-4 relative">
             <div className="relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
               {/* Left: Official Logo + ESTD & REGD */}
               <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
-                <div className="rounded-2xl bg-[#FFF8EA] p-4 shadow-sm">
+                <div className="p-1">
                   <img
                     src={settings.logo_url || '/images/logo-transparent.svg'}
                     alt="SITARAAM DESIGNER SAREES"
