@@ -28,8 +28,9 @@ export function AboutPage() {
           </p>
           <p>
             As a family-owned ethnic wear boutique dedicated exclusively to traditional Indian sarees, we curate
-            Kanjivaram Silk, Banarasi Silk, Bridal Pattu, Soft Silk, and Handloom Cotton sarees for weddings,
-            festivals, and cherished everyday moments.
+            Kanjivaram Silk, Banarasi Silk, Bridal Pattu, Soft Silk, and Handloom Cotton sarees across function wear,
+            party wear, daily-use wear, occasional wear, travel-friendly wear, bridal, festive, and graceful everyday
+            drapes for every cherished moment.
           </p>
           <div className="pt-2">
             <Link to="/sarees" className="inline-block px-6 py-3 rounded bg-[#641B2E] text-[#FFF8EA] text-sm font-medium">

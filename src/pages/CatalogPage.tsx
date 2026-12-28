@@ -8,7 +8,19 @@ import { ProductCard } from '../components/ProductCard';
 
 const FABRICS = ['All', 'Silk', 'Banarasi Silk', 'Pattu Silk', 'Soft Silk', 'Cotton', 'Silk Blend'];
 const COLORS = ['All', 'Deep Maroon', 'Royal Burgundy', 'Deep Green', 'Ivory Cream', 'Antique Gold', 'Terracotta Rust'];
-const OCCASIONS = ['All', 'Wedding', 'Bridal', 'Festive', 'Party', 'Everyday', 'Traditional'];
+const OCCASIONS = [
+  'All',
+  'Wedding',
+  'Bridal',
+  'Festive',
+  'Function Wear',
+  'Party',
+  'Occasional',
+  'Daily Wear',
+  'Travel Wear',
+  'Everyday',
+  'Traditional',
+];
 
 export function CatalogPage() {
   const { categories } = useStore();
