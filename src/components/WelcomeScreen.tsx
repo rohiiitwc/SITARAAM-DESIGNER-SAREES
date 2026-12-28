@@ -60,7 +60,7 @@ export function WelcomeScreen() {
                   <p className="font-display italic text-base sm:text-lg text-[#9E7832] font-semibold tracking-wide leading-tight">
                     Sarv Shreshth
                   </p>
-                  <h1 className="font-serif text-lg sm:text-xl md:text-[23px] font-bold tracking-[0.05em] text-[#6B21A8] sm:whitespace-nowrap leading-tight -mt-0.5">
+                  <h1 className="font-serif text-lg sm:text-xl md:text-[23px] font-bold tracking-[0.05em] text-[#580B6B] sm:whitespace-nowrap leading-tight -mt-0.5">
                     SITARAAM DESIGNER SAREES
                   </h1>
                 </div>
