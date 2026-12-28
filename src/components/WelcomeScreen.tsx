@@ -47,7 +47,7 @@ export function WelcomeScreen() {
                   />
                 </div>
 
-                <div className="space-y-1 text-xs sm:text-[13px] tracking-wider font-semibold text-[#38251D]">
+                <div className="space-y-1 text-xs sm:text-[13px] tracking-wider font-semibold text-[#38251D] md:pl-3">
                   <p>ESTD : 1997</p>
                   <p>REGD : UDYAM-AP-23-0011923</p>
                 </div>
