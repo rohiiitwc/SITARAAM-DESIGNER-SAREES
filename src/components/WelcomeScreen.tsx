@@ -33,9 +33,9 @@ export function WelcomeScreen() {
       }`}
     >
       {phase === 'plaque' ? (
-        <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center gap-8 animate-fade-in">
+        <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center gap-8 animate-fade-in">
           {/* Centered Open Heritage Welcome Layout */}
-          <div className="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-24 lg:gap-28">
+          <div className="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
             {/* Left: Official Logo + ESTD & REGD */}
             <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-4 shrink-0">
               <div className="p-1">
