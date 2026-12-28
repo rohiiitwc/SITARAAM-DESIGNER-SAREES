@@ -33,12 +33,12 @@ export function WelcomeScreen() {
       }`}
     >
       {phase === 'plaque' ? (
-        <div className="w-full max-w-3xl flex flex-col items-center gap-7 animate-fade-in">
+        <div className="w-full max-w-4xl flex flex-col items-center gap-7 animate-fade-in">
           {/* Welcome Plaque */}
           <div className="w-full rounded-3xl bg-[#F8F1E5] p-6 sm:p-10 shadow-xl relative">
             <div className="relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
               {/* Left: Official Logo + ESTD & REGD */}
-              <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
+              <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
                 <div className="rounded-2xl bg-[#FFF8EA] p-4 shadow-sm">
                   <img
                     src={settings.logo_url || '/images/logo-transparent.svg'}
@@ -54,13 +54,13 @@ export function WelcomeScreen() {
               </div>
 
               {/* Right: Trilingual Brand Identity (English, Telugu, Hindi) */}
-              <div className="md:col-span-7 space-y-4 text-center md:text-left">
+              <div className="md:col-span-8 space-y-4 text-center md:text-left">
                 {/* English */}
                 <div className="space-y-0.5">
                   <p className="font-display italic text-base sm:text-lg text-[#641B2E] font-semibold tracking-wide">
                     Sarv Shreshth
                   </p>
-                  <h1 className="font-serif text-xl sm:text-2xl md:text-[26px] font-bold tracking-[0.06em] text-[#38251D]">
+                  <h1 className="font-serif text-lg sm:text-xl md:text-[23px] font-bold tracking-[0.05em] text-[#38251D] sm:whitespace-nowrap">
                     SITARAAM DESIGNER SAREES
                   </h1>
                 </div>
