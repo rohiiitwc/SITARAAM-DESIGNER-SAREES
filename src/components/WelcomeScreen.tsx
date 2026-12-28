@@ -54,33 +54,29 @@ export function WelcomeScreen() {
               </div>
 
               {/* Right: Trilingual Brand Identity (English, Telugu, Hindi) */}
-              <div className="md:col-span-8 space-y-4 text-center md:text-left">
+              <div className="md:col-span-8 space-y-5 text-center md:text-left">
                 {/* English */}
                 <div className="space-y-0.5">
-                  <p className="font-display italic text-base sm:text-lg text-[#641B2E] font-semibold tracking-wide">
+                  <p className="font-display italic text-base sm:text-lg text-[#9E7832] font-semibold tracking-wide">
                     Sarv Shreshth
                   </p>
-                  <h1 className="font-serif text-lg sm:text-xl md:text-[23px] font-bold tracking-[0.05em] text-[#38251D] sm:whitespace-nowrap">
+                  <h1 className="font-serif text-lg sm:text-xl md:text-[23px] font-bold tracking-[0.05em] text-[#641B2E] sm:whitespace-nowrap">
                     SITARAAM DESIGNER SAREES
                   </h1>
                 </div>
 
-                <div className="zari-divider w-24 mx-auto md:mx-0 opacity-60" />
-
                 {/* Telugu */}
                 <div className="space-y-0.5" style={{ fontFamily: '"Noto Serif Telugu", serif' }}>
-                  <p className="text-sm sm:text-base text-[#641B2E] font-semibold">సర్వ శ్రేష్ఠ</p>
-                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#38251D]">
+                  <p className="text-sm sm:text-base text-[#9E7832] font-semibold">సర్వ శ్రేష్ఠ</p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#234B38]">
                     సీతారామ్ డిజైనర్ శారీస్
                   </p>
                 </div>
 
-                <div className="zari-divider w-24 mx-auto md:mx-0 opacity-60" />
-
                 {/* Hindi */}
                 <div className="space-y-0.5" style={{ fontFamily: '"Noto Serif Devanagari", serif' }}>
-                  <p className="text-sm sm:text-base text-[#641B2E] font-semibold">सर्व श्रेष्ठ</p>
-                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#38251D]">
+                  <p className="text-sm sm:text-base text-[#9E7832] font-semibold">सर्व श्रेष्ठ</p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#800020]">
                     सीताराम् डिजाइनर सारीस्
                   </p>
                 </div>
