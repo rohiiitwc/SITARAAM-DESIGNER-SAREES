@@ -33,28 +33,27 @@ export function WelcomeScreen() {
       }`}
     >
       {phase === 'plaque' ? (
-        <div className="w-full max-w-4xl flex flex-col items-center gap-7 animate-fade-in">
-          {/* Open Heritage Welcome Layout (no boxes) */}
-          <div className="w-full p-2 sm:p-4 relative">
-            <div className="relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
-              {/* Left: Official Logo + ESTD & REGD */}
-              <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
-                <div className="p-1">
-                  <img
-                    src={settings.logo_url || '/images/logo-transparent.svg'}
-                    alt="SITARAAM DESIGNER SAREES"
-                    className="h-28 sm:h-32 w-auto object-contain"
-                  />
-                </div>
-
-                <div className="space-y-1 text-xs sm:text-[13px] tracking-wider font-semibold text-[#38251D] md:pl-3">
-                  <p>ESTD : 1997</p>
-                  <p>REGD : UDYAM-AP-23-0011923</p>
-                </div>
+        <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center gap-8 animate-fade-in">
+          {/* Centered Open Heritage Welcome Layout */}
+          <div className="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
+            {/* Left: Official Logo + ESTD & REGD */}
+            <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-4 shrink-0">
+              <div className="p-1">
+                <img
+                  src={settings.logo_url || '/images/logo-transparent.svg'}
+                  alt="SITARAAM DESIGNER SAREES"
+                  className="h-28 sm:h-32 w-auto object-contain"
+                />
               </div>
 
-              {/* Right: Trilingual Brand Identity (English, Telugu, Hindi) */}
-              <div className="md:col-span-8 space-y-5 text-center md:text-left">
+              <div className="space-y-1 text-xs sm:text-[13px] tracking-wider font-semibold text-[#38251D] md:pl-3">
+                <p>ESTD : 1997</p>
+                <p>REGD : UDYAM-AP-23-0011923</p>
+              </div>
+            </div>
+
+            {/* Right: Trilingual Brand Identity (English, Telugu, Hindi) */}
+            <div className="space-y-5 text-center md:text-left">
                 {/* English */}
                 <div>
                   <p className="font-display italic text-base sm:text-lg text-[#9E7832] font-semibold tracking-wide leading-tight">
@@ -83,11 +82,10 @@ export function WelcomeScreen() {
                     (UTTAM SEVA · QUALITY · TRUST)
                   </p>
                 </div>
-              </div>
             </div>
           </div>
 
-          {/* WELCOME Button */}
+          {/* Centered WELCOME Button */}
           <button
             type="button"
             onClick={handleWelcome}
