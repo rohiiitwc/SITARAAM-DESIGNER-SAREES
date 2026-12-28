@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
+import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 import { db } from '../db.js';
@@ -8,7 +9,9 @@ import { requireAuth, requireAdmin } from '../auth.js';
 const router = Router();
 router.use(requireAuth, requireAdmin);
 
-const uploadDir = path.resolve(process.cwd(), 'public', 'uploads');
+const uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'sitaraam-uploads')
+  : path.resolve(process.cwd(), 'public', 'uploads');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "concurrently -n \"API,WEB\" -c \"magenta,gold\" \"tsx watch --ignore data --ignore public --ignore dist server/index.ts\" \"vite\"",
     "dev:server": "tsx watch --ignore data --ignore public --ignore dist server/index.ts",
