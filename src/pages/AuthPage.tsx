@@ -17,10 +17,10 @@ export function AuthPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const [resetToken, setResetToken] = useState('');
+  const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
-  const [resetSent, setResetSent] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
 
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -38,22 +38,23 @@ export function AuthPage() {
       } else if (mode === 'register') {
         await register(name, email, phone, password);
         navigate('/account');
-      } else if (mode === 'forgot' && !resetSent) {
-        const res = await apiFetch<{ message: string; demoResetToken?: string }>('/api/auth/forgot-password', {
+      } else if (mode === 'forgot' && !otpSent) {
+        const res = await apiFetch<{ message: string; demoOtp?: string }>('/api/auth/forgot-password', {
           method: 'POST',
           body: JSON.stringify({ email }),
         });
-        setMessage(res.message);
-        if (res.demoResetToken) setResetToken(res.demoResetToken);
-        setResetSent(true);
+        setMessage(res.demoOtp ? `${res.message} (Dev OTP: ${res.demoOtp})` : res.message);
+        setOtp('');
+        setOtpSent(true);
       } else {
         const res = await apiFetch<{ message: string }>('/api/auth/reset-password', {
           method: 'POST',
-          body: JSON.stringify({ token: resetToken, newPassword }),
+          body: JSON.stringify({ email, otp, newPassword }),
         });
         setMessage(res.message);
         setMode('login');
-        setResetSent(false);
+        setOtpSent(false);
+        setOtp('');
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed.');
@@ -89,7 +90,7 @@ export function AuthPage() {
           </button>
           <button
             type="button"
-            onClick={() => { setMode('forgot'); setResetSent(false); setError(''); setMessage(''); }}
+            onClick={() => { setMode('forgot'); setOtpSent(false); setError(''); setMessage(''); }}
             className={`flex-1 py-2 rounded ${mode === 'forgot' ? 'bg-[#641B2E] text-[#FFF8EA]' : 'text-[#38251D]'}`}
           >
             Forgot
@@ -128,7 +129,7 @@ export function AuthPage() {
             </>
           )}
 
-          {!(mode === 'forgot' && resetSent) && (
+          {!(mode === 'forgot' && otpSent) && (
             <div>
               <label htmlFor="auth-email" className="block text-xs font-semibold uppercase tracking-wider mb-1">Email Address</label>
               <input
@@ -170,17 +171,37 @@ export function AuthPage() {
             </div>
           )}
 
-          {mode === 'forgot' && resetSent && (
+          {mode === 'forgot' && otpSent && (
             <>
               <div>
-                <label htmlFor="reset-token" className="block text-xs font-semibold uppercase tracking-wider mb-1">Reset Token</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label htmlFor="reset-otp" className="block text-xs font-semibold uppercase tracking-wider">
+                    6-Digit OTP
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOtpSent(false);
+                      setError('');
+                      setMessage('');
+                    }}
+                    className="text-xs text-[#641B2E] hover:underline cursor-pointer"
+                  >
+                    Change email / Resend
+                  </button>
+                </div>
                 <input
-                  id="reset-token"
+                  id="reset-otp"
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="\d{6}"
+                  maxLength={6}
                   required
-                  value={resetToken}
-                  onChange={(e) => setResetToken(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded bg-white border border-[#C6A15B]/60 text-sm"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="Enter 6-digit OTP"
+                  className="w-full px-3.5 py-2.5 rounded bg-white border border-[#C6A15B]/60 text-sm tracking-[0.25em] font-semibold"
                 />
               </div>
               <div>
@@ -221,9 +242,9 @@ export function AuthPage() {
               ? 'Sign In'
               : mode === 'register'
               ? 'Create Account'
-              : resetSent
-              ? 'Update Password'
-              : 'Send Reset Token'}
+              : otpSent
+              ? 'Verify OTP & Update Password'
+              : 'Send 6-Digit OTP'}
           </button>
         </form>
       </div>

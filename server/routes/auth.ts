@@ -1,11 +1,58 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
+import nodemailer from 'nodemailer';
 import { db } from '../db.js';
 import { requireAuth, signToken, type AuthRequest } from '../auth.js';
 
 const router = Router();
-const resetTokens = new Map<string, { userId: number; expiresAt: number }>();
+const otpStore = new Map<
+  string,
+  { userId: number; otpHash: string; expiresAt: number; attempts: number }
+>();
+
+function hashOtp(otp: string): string {
+  return crypto.createHash('sha256').update(otp).digest('hex');
+}
+
+async function sendOtpEmail(toEmail: string, customerName: string, otp: string): Promise<boolean> {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!host || !user || !pass) return false;
+
+  const port = Number(process.env.SMTP_PORT || 587);
+  const from = process.env.SMTP_FROM || user;
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  });
+
+  await transporter.sendMail({
+    from: `"SITARAAM DESIGNER SAREES" <${from}>`,
+    to: toEmail,
+    subject: 'Your Password Reset OTP — SITARAAM DESIGNER SAREES',
+    html: `
+      <div style="font-family: Georgia, serif; background:#FFF8EA; color:#38251D; padding:24px; border:1px solid #C6A15B; border-radius:12px; max-width:480px; margin:auto;">
+        <h2 style="color:#641B2E; margin:0 0 8px;">Namaste ${customerName},</h2>
+        <p style="font-family: Arial, sans-serif; font-size:14px; line-height:1.6;">
+          Use the following 6-digit One-Time Password (OTP) to reset your <strong>SITARAAM DESIGNER SAREES</strong> account password. This OTP is valid for 10 minutes.
+        </p>
+        <div style="background:#641B2E; color:#FFF8EA; font-size:28px; font-weight:bold; letter-spacing:8px; text-align:center; padding:14px; border-radius:8px; margin:18px 0;">
+          ${otp}
+        </div>
+        <p style="font-family: Arial, sans-serif; font-size:12px; color:#641B2E;">
+          If you did not request a password reset, please ignore this email.
+        </p>
+      </div>
+    `,
+  });
+
+  return true;
+}
 
 router.post('/register', (req, res) => {
   const { name, email, phone, password } = req.body ?? {};
@@ -61,44 +108,73 @@ router.post('/login', (req, res) => {
   });
 });
 
-router.post('/forgot-password', (req, res) => {
+router.post('/forgot-password', async (req, res) => {
   const { email } = req.body ?? {};
   if (!email) {
     res.status(400).json({ error: 'Email is required.' });
     return;
   }
   const normalizedEmail = String(email).trim().toLowerCase();
-  const user = db.prepare('SELECT id FROM users WHERE email = ?').get(normalizedEmail) as { id: number } | undefined;
+  const user = db
+    .prepare('SELECT id, name FROM users WHERE email = ?')
+    .get(normalizedEmail) as { id: number; name: string } | undefined;
 
   if (!user) {
-    res.json({ message: 'If an account exists for that email, a reset link has been prepared.' });
+    res.json({ message: 'If an account exists for that email, a 6-digit OTP has been sent.' });
     return;
   }
 
-  const token = crypto.randomBytes(24).toString('hex');
-  resetTokens.set(token, { userId: user.id, expiresAt: Date.now() + 15 * 60 * 1000 });
-
-  res.json({
-    message: 'Password reset token generated. Use it within 15 minutes to set a new password.',
-    demoResetToken: process.env.NODE_ENV !== 'production' ? token : undefined,
+  const otp = String(crypto.randomInt(100000, 1000000));
+  otpStore.set(normalizedEmail, {
+    userId: user.id,
+    otpHash: hashOtp(otp),
+    expiresAt: Date.now() + 10 * 60 * 1000,
+    attempts: 0,
   });
+
+  try {
+    const emailSent = await sendOtpEmail(normalizedEmail, user.name, otp);
+    res.json({
+      message: emailSent
+        ? 'A 6-digit OTP has been sent to your email address. Valid for 10 minutes.'
+        : 'SMTP is not configured in .env yet. Configure SMTP_HOST, SMTP_USER, and SMTP_PASS to deliver OTP emails.',
+      emailSent,
+      demoOtp: !emailSent && process.env.NODE_ENV !== 'production' ? otp : undefined,
+    });
+  } catch {
+    res.status(500).json({ error: 'Unable to send OTP email. Please check SMTP configuration.' });
+  }
 });
 
 router.post('/reset-password', (req, res) => {
-  const { token, newPassword } = req.body ?? {};
-  if (!token || !newPassword || String(newPassword).length < 6) {
-    res.status(400).json({ error: 'Valid reset token and new password (min 6 chars) are required.' });
+  const { email, otp, newPassword } = req.body ?? {};
+  if (!email || !otp || !newPassword || String(newPassword).length < 6) {
+    res.status(400).json({ error: 'Email, 6-digit OTP, and new password (min 6 chars) are required.' });
     return;
   }
-  const entry = resetTokens.get(String(token));
+  const normalizedEmail = String(email).trim().toLowerCase();
+  const entry = otpStore.get(normalizedEmail);
   if (!entry || entry.expiresAt < Date.now()) {
-    res.status(400).json({ error: 'Reset token is invalid or expired.' });
+    otpStore.delete(normalizedEmail);
+    res.status(400).json({ error: 'OTP has expired or was not requested. Please request a new OTP.' });
+    return;
+  }
+
+  entry.attempts += 1;
+  if (entry.attempts > 5) {
+    otpStore.delete(normalizedEmail);
+    res.status(429).json({ error: 'Too many invalid OTP attempts. Please request a new OTP.' });
+    return;
+  }
+
+  if (hashOtp(String(otp).trim()) !== entry.otpHash) {
+    res.status(400).json({ error: 'Invalid 6-digit OTP. Please check and try again.' });
     return;
   }
 
   const hash = bcrypt.hashSync(String(newPassword), 10);
   db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, entry.userId);
-  resetTokens.delete(String(token));
+  otpStore.delete(normalizedEmail);
   res.json({ message: 'Password updated successfully. You may now sign in.' });
 });
 
