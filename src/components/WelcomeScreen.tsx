@@ -79,15 +79,11 @@ export function WelcomeScreen() {
                   <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#800020] leading-tight -mt-0.5">
                     सीताराम् डिजाइनर सारीस्
                   </p>
+                  <p className="text-xs sm:text-sm font-sans font-semibold tracking-[0.18em] uppercase text-[#641B2E] mt-2">
+                    (UTTAM SEVA · QUALITY · TRUST)
+                  </p>
                 </div>
               </div>
-            </div>
-
-            {/* Bottom Values Motto */}
-            <div className="relative mt-6 pt-4 border-t border-[#C6A15B]/35 flex justify-center md:justify-end">
-              <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-[#641B2E]">
-                UTTAM SEVA · QUALITY · TRUST
-              </p>
             </div>
           </div>
 
