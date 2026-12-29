@@ -10,9 +10,9 @@ const HERO_LOOKS = [
   {
     id: 'kanjivaram',
     label: '01 · Kanjivaram',
-    title: 'Royal Maroon & Zari',
-    subtitle: 'Handpicked temple-border silk drapes',
-    image: '/images/hero-saree.jpg',
+    title: 'Tissue Gold & Crimson Zari',
+    subtitle: 'Trending Kanjivaram tissue-silk weaves',
+    image: '/images/hero-trending-tissue.jpg',
     to: '/sarees?category=kanjivaram-silk-sarees',
   },
   {
