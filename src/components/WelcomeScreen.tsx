@@ -40,23 +40,15 @@ export function WelcomeScreen() {
             <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-4 shrink-0">
               <div className="p-1 flex flex-col items-center">
                 <svg
-                  viewBox="0 0 220 42"
-                  className="w-40 sm:w-44 h-auto -mb-5 sm:-mb-6 overflow-visible"
+                  viewBox="0 0 220 36"
+                  className="w-40 sm:w-44 h-auto -mb-8 sm:-mb-9 overflow-visible"
                   aria-hidden="true"
                 >
                   <defs>
-                    <path id="welcome-sarv-arc" d="M 18,46 A 92,62 0 0,1 202,46" fill="none" />
-                    <linearGradient id="welcome-sarv-rainbow" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#E53935" />
-                      <stop offset="20%" stopColor="#FB8C00" />
-                      <stop offset="40%" stopColor="#D4A017" />
-                      <stop offset="55%" stopColor="#2E7D32" />
-                      <stop offset="75%" stopColor="#1E88E5" />
-                      <stop offset="100%" stopColor="#8E24AA" />
-                    </linearGradient>
+                    <path id="welcome-sarv-arc" d="M 18,44 A 92,60 0 0,1 202,44" fill="none" />
                   </defs>
                   <text
-                    fill="url(#welcome-sarv-rainbow)"
+                    fill="#641B2E"
                     fontSize="18"
                     fontWeight="600"
                     fontStyle="italic"
