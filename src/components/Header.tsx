@@ -132,14 +132,14 @@ export function Header() {
                   alt="SITARAAM DESIGNER SAREES Logo"
                   className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className="hidden sm:flex flex-col items-center">
+                <div className="hidden sm:flex flex-col items-start">
+                  <span className="font-display italic text-[10px] tracking-[0.16em] text-[#641B2E] pl-5 -mb-0.5 leading-none">
+                    Sarv Shresht
+                  </span>
                   <span className="font-serif text-base md:text-lg lg:text-xl tracking-[0.14em] text-[#38251D] font-medium whitespace-nowrap">
                     <span className="text-[#641B2E] font-light mr-1.5">||</span>
                     SITARAAM DESIGNER SAREES
                     <span className="text-[#641B2E] font-light ml-1.5">||</span>
-                  </span>
-                  <span className="font-display italic text-xs md:text-sm tracking-[0.18em] text-[#641B2E] -mt-0.5">
-                    Sarv Shresht
                   </span>
                 </div>
               </div>
