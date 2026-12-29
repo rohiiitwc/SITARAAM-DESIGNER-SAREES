@@ -19,10 +19,10 @@ export interface UpiSessionData {
   pincode: string;
 }
 
-const UPI_QR_OPTIONS = {
-  GPAY: { label: 'Google Pay', qr: '/images/gpay-upi-qr.jpg' },
-  PHONEPE: { label: 'PhonePe', qr: '/images/phonepe-upi-qr.jpg' },
-  PAYTM: { label: 'Paytm', qr: '/images/paytm-upi-qr.jpg' },
+const UPI_OPTIONS = {
+  GPAY: { label: 'Google Pay' },
+  PHONEPE: { label: 'PhonePe' },
+  PAYTM: { label: 'Paytm' },
 } as const;
 
 const SMEPAY_11499_LINK = 'https://link.smepay.in/@sitaraamdesignersarees/zj27rrq';
@@ -122,7 +122,7 @@ export function UpiPaymentPage() {
       return;
     }
     if (!upiApp) {
-      setError('Please select Google Pay, PhonePe, or Paytm first to scan the QR code.');
+      setError('Please select Google Pay, PhonePe, or Paytm first.');
       return;
     }
     if (upiTransactionId.trim().length < 8) {
@@ -180,17 +180,17 @@ export function UpiPaymentPage() {
         </div>
       </div>
 
-      {/* QR & UTR Card */}
+      {/* UPI & UTR Card */}
       <form
         onSubmit={handleSubmit}
         className="bg-[#F8F1E5] rounded-2xl border border-[#C6A15B]/50 p-6 sm:p-8 shadow-sm space-y-6"
       >
         <div className="text-center space-y-1">
           <p className="text-xs uppercase tracking-[0.25em] text-[#641B2E] font-semibold">
-            {upiApp ? `${UPI_QR_OPTIONS[upiApp].label} · UPI Payment` : 'Select Your UPI App'}
+            {upiApp ? `${UPI_OPTIONS[upiApp].label} · UPI Payment` : 'Select Your UPI App'}
           </p>
           <h1 className="font-serif text-3xl font-semibold text-[#38251D]">
-            {upiApp ? `Scan & Pay ${formatINR(session.totalAmount)}` : `Pay ${formatINR(session.totalAmount)} via UPI`}
+            {upiApp ? `Pay ${formatINR(session.totalAmount)} via ${UPI_OPTIONS[upiApp].label}` : `Pay ${formatINR(session.totalAmount)} via UPI`}
           </h1>
           {customerName && (
             <p className="text-xs text-[#38251D]/70">
@@ -202,10 +202,10 @@ export function UpiPaymentPage() {
         {/* Step 1: Choose UPI App (Google Pay / PhonePe / Paytm) */}
         <div className="space-y-2.5">
           <p className="text-center text-xs font-medium text-[#38251D]/75">
-            {upiApp ? 'Selected UPI App (click to switch):' : 'Choose Google Pay, PhonePe, or Paytm to view the QR code:'}
+            {upiApp ? 'Selected UPI App (click to switch):' : 'Choose Google Pay, PhonePe, or Paytm to proceed:'}
           </p>
           <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
-            {(Object.keys(UPI_QR_OPTIONS) as Array<keyof typeof UPI_QR_OPTIONS>).map((key) => (
+            {(Object.keys(UPI_OPTIONS) as Array<keyof typeof UPI_OPTIONS>).map((key) => (
               <button
                 key={key}
                 type="button"
@@ -222,19 +222,19 @@ export function UpiPaymentPage() {
                     : 'bg-white text-[#38251D] border-[#C6A15B]/50 hover:border-[#641B2E] hover:bg-[#FFF8EA]'
                 }`}
               >
-                {UPI_QR_OPTIONS[key].label}
+                {UPI_OPTIONS[key].label}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Step 2: Show QR Code, Delivery Details & UTR ONLY after user selects an app */}
+        {/* Step 2: Show Payment Link (when ₹11,499), Delivery Details & UTR ONLY after user selects an app */}
         {upiApp && (
           <div className="space-y-6 animate-fade-in">
             {isSpecialAmount && (
               <div className="max-w-md mx-auto text-center space-y-2 p-4 rounded-xl bg-white border border-[#C6A15B]/60 shadow-sm">
                 <p className="text-xs font-medium text-[#38251D]/80">
-                  Direct {UPI_QR_OPTIONS[upiApp].label} Payment Link for {formatINR(11499)}:
+                  Direct {UPI_OPTIONS[upiApp].label} Payment Link for {formatINR(11499)}:
                 </p>
                 <a
                   href={SMEPAY_11499_LINK}
@@ -242,17 +242,10 @@ export function UpiPaymentPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#234B38] text-[#FFF8EA] text-xs uppercase tracking-widest font-semibold hover:bg-[#1a3829] transition-colors"
                 >
-                  Pay {formatINR(11499)} via {UPI_QR_OPTIONS[upiApp].label} <ExternalLink className="w-3.5 h-3.5" />
+                  Pay {formatINR(11499)} via {UPI_OPTIONS[upiApp].label} <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             )}
-            <div className="w-60 h-60 mx-auto rounded-2xl overflow-hidden bg-white p-3 border-2 border-[#C6A15B]/55 shadow-md">
-              <img
-                src={UPI_QR_OPTIONS[upiApp].qr}
-                alt={`${UPI_QR_OPTIONS[upiApp].label} UPI QR Code`}
-                className="w-full h-full object-contain"
-              />
-            </div>
 
             {error && (
               <p role="alert" className="text-xs text-[#800020] bg-[#800020]/10 p-3 rounded-lg text-center">
