@@ -36,9 +36,38 @@ export function WelcomeScreen() {
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center gap-8 animate-fade-in">
           {/* Centered Open Heritage Welcome Layout */}
           <div className="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
-            {/* Left: Official Logo + ESTD & REGD */}
+            {/* Left: Official Logo with Curved "Sarv Shreshth" Rainbow Arc + ESTD & REGD */}
             <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-4 shrink-0">
-              <div className="p-1">
+              <div className="p-1 flex flex-col items-center">
+                <svg
+                  viewBox="0 0 220 56"
+                  className="w-40 sm:w-44 h-auto -mb-3 overflow-visible"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <path id="welcome-sarv-arc" d="M 18,54 A 92,72 0 0,1 202,54" fill="none" />
+                    <linearGradient id="welcome-sarv-rainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#E53935" />
+                      <stop offset="20%" stopColor="#FB8C00" />
+                      <stop offset="40%" stopColor="#D4A017" />
+                      <stop offset="55%" stopColor="#2E7D32" />
+                      <stop offset="75%" stopColor="#1E88E5" />
+                      <stop offset="100%" stopColor="#8E24AA" />
+                    </linearGradient>
+                  </defs>
+                  <text
+                    fill="url(#welcome-sarv-rainbow)"
+                    fontSize="18"
+                    fontWeight="600"
+                    fontStyle="italic"
+                    fontFamily="'Cormorant Garamond', Georgia, serif"
+                    letterSpacing="2.5"
+                  >
+                    <textPath href="#welcome-sarv-arc" startOffset="50%" textAnchor="middle">
+                      Sarv Shreshth
+                    </textPath>
+                  </text>
+                </svg>
                 <img
                   src={settings.logo_url || '/images/logo-transparent.svg'}
                   alt="SITARAAM DESIGNER SAREES"
