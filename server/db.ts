@@ -199,28 +199,28 @@ function seedInitialData() {
         name: 'Wedding Sarees',
         slug: 'wedding-sarees',
         description: 'Heirloom-inspired drapes in auspicious maroons, golds, and emerald greens.',
-        image_url: '/images/saree-kanjivaram-maroon.jpg',
+        image_url: '/images/saree-wedding-bridal.jpg',
         display_order: 7,
       },
       {
         name: 'Festive Wear',
         slug: 'festive-wear',
         description: 'Luminous sarees curated for Diwali, Pongal, Navratri, and family celebrations.',
-        image_url: '/images/saree-festive-gold.jpg',
+        image_url: '/images/saree-festive-peacock.jpg',
         display_order: 8,
       },
       {
         name: 'Party Wear Sarees',
         slug: 'party-wear-sarees',
         description: 'Refined evening sarees with delicate shimmer borders and graceful flow.',
-        image_url: '/images/saree-banarasi-burgundy.jpg',
+        image_url: '/images/saree-party-wine.jpg',
         display_order: 9,
       },
       {
         name: 'Traditional Sarees',
         slug: 'traditional-sarees',
         description: 'Timeless regional weaves celebrating pure Indian cultural heritage.',
-        image_url: '/images/saree-pattu-green.jpg',
+        image_url: '/images/saree-traditional-kasavu.jpg',
         display_order: 10,
       },
     ];
@@ -229,6 +229,17 @@ function seedInitialData() {
     );
     for (const c of categories) {
       insertCat.run(c.name, c.slug, c.description, c.image_url, c.display_order);
+    }
+  } else {
+    const categoryImageUpdates: Array<[string, string, string]> = [
+      ['wedding-sarees', '/images/saree-kanjivaram-maroon.jpg', '/images/saree-wedding-bridal.jpg'],
+      ['festive-wear', '/images/saree-festive-gold.jpg', '/images/saree-festive-peacock.jpg'],
+      ['party-wear-sarees', '/images/saree-banarasi-burgundy.jpg', '/images/saree-party-wine.jpg'],
+      ['traditional-sarees', '/images/saree-pattu-green.jpg', '/images/saree-traditional-kasavu.jpg'],
+    ];
+    const updateCatImg = db.prepare('UPDATE categories SET image_url = ? WHERE slug = ? AND image_url = ?');
+    for (const [slug, oldUrl, newUrl] of categoryImageUpdates) {
+      updateCatImg.run(newUrl, slug, oldUrl);
     }
   }
 

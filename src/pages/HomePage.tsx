@@ -18,16 +18,16 @@ const HERO_LOOKS = [
   {
     id: 'banarasi',
     label: '02 · Banarasi',
-    title: 'Burgundy Floral Brocade',
-    subtitle: 'Timeless North Indian festive weaves',
+    title: 'Royal Purple Floral Brocade',
+    subtitle: 'Heirloom Banarasi Katan silk weaves',
     image: '/images/saree-banarasi-burgundy.jpg',
     to: '/sarees?category=banarasi-silk-sarees',
   },
   {
     id: 'pattu',
     label: '03 · Bridal Pattu',
-    title: 'Emerald Bridal Grace',
-    subtitle: 'Auspicious greens & antique gold',
+    title: 'Mustard & Magenta Pattu',
+    subtitle: 'Vibrant auspicious mango-butti weaves',
     image: '/images/saree-pattu-green.jpg',
     to: '/sarees?category=pattu-sarees',
   },
@@ -37,22 +37,22 @@ const TRADITIONAL_COLLECTIONS = [
   {
     title: 'Wedding Collection',
     tag: 'Auspicious',
-    description: 'Maroons, deep greens, and antique gold zari weaves crafted for wedding celebrations.',
-    image: '/images/saree-kanjivaram-maroon.jpg',
+    description: 'Vermilion, peacock blue, and antique gold zari weaves crafted for wedding celebrations.',
+    image: '/images/saree-wedding-bridal.jpg',
     to: '/sarees?occasion=Wedding',
   },
   {
     title: 'Festive Collection',
     tag: 'Celebration',
     description: 'Luminous drapes in rich jewel tones and celebratory zari for Diwali & Puja.',
-    image: '/images/saree-festive-gold.jpg',
+    image: '/images/saree-festive-peacock.jpg',
     to: '/sarees?category=festive-wear',
   },
   {
     title: 'Bridal Collection',
     tag: 'Heirloom',
-    description: 'Bridal Pattu and Banarasi sarees designed for the grandest moments.',
-    image: '/images/saree-pattu-green.jpg',
+    description: 'Bridal Pattu and Kanjivaram sarees designed for the grandest moments.',
+    image: '/images/saree-kanjivaram-maroon.jpg',
     to: '/sarees?occasion=Bridal',
   },
   {
@@ -65,9 +65,9 @@ const TRADITIONAL_COLLECTIONS = [
   {
     title: 'Heritage Silk Collection',
     tag: 'Timeless',
-    description: 'Classic Kanjivaram and Banarasi silk weaves honoring centuries of Indian artistry.',
-    image: '/images/saree-banarasi-burgundy.jpg',
-    to: '/sarees?category=kanjivaram-silk-sarees',
+    description: 'Classic Kasavu, Kanjivaram, and Banarasi silk weaves honoring centuries of Indian artistry.',
+    image: '/images/saree-traditional-kasavu.jpg',
+    to: '/sarees?category=traditional-sarees',
   },
 ];
 
@@ -95,12 +95,12 @@ const WHY_CHOOSE_US = [
 ];
 
 const SOCIAL_GALLERY = [
-  { src: '/images/saree-kanjivaram-maroon.jpg', alt: 'Royal Kanjivaram Silk Saree styling', label: 'Kanjivaram' },
-  { src: '/images/saree-banarasi-burgundy.jpg', alt: 'Banarasi Silk Saree festive drape', label: 'Banarasi' },
-  { src: '/images/saree-pattu-green.jpg', alt: 'Bridal Pattu Saree traditional look', label: 'Bridal Pattu' },
-  { src: '/images/saree-softsilk-ivory.jpg', alt: 'Ivory Soft Silk Saree daytime elegance', label: 'Soft Silk' },
-  { src: '/images/saree-festive-gold.jpg', alt: 'Antique Gold Festive Saree look', label: 'Festive' },
-  { src: '/images/saree-cotton-rust.jpg', alt: 'Handloom Cotton Saree everyday styling', label: 'Handloom Cotton' },
+  { src: '/images/saree-kanjivaram-maroon.jpg', alt: 'Peacock Blue Kanjivaram Silk Saree styling', label: 'Kanjivaram' },
+  { src: '/images/saree-banarasi-burgundy.jpg', alt: 'Royal Purple Banarasi Silk Saree festive drape', label: 'Banarasi' },
+  { src: '/images/saree-wedding-bridal.jpg', alt: 'Crimson Bridal Kanjivaram traditional look', label: 'Bridal Silk' },
+  { src: '/images/saree-softsilk-ivory.jpg', alt: 'Rose Blush Soft Silk Saree daytime elegance', label: 'Soft Silk' },
+  { src: '/images/saree-festive-peacock.jpg', alt: 'Emerald Paithani Festive Saree look', label: 'Festive Paithani' },
+  { src: '/images/saree-cotton-rust.jpg', alt: 'Mangalgiri Handloom Cotton Saree everyday styling', label: 'Handloom Cotton' },
 ];
 
 export function HomePage() {

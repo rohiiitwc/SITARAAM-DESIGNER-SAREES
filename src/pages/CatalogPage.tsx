@@ -111,14 +111,14 @@ export function CatalogPage() {
         eyebrow: 'Just Arrived · Fresh From the Loom',
         title: 'New Arrival Sarees',
         subtitle: 'Discover our newest Kanjivaram, Banarasi, Soft Silk, and Handloom Cotton drapes.',
-        image: '/images/saree-festive-gold.jpg',
+        image: '/images/saree-festive-peacock.jpg',
       }
     : isBestSeller
     ? {
         eyebrow: 'Most Cherished · Boutique Favorites',
         title: 'Best-Selling Sarees',
         subtitle: 'Timeless weaves loved for weddings, receptions, and auspicious celebrations.',
-        image: '/images/saree-pattu-green.jpg',
+        image: '/images/saree-wedding-bridal.jpg',
       }
     : activeCategory
     ? {
