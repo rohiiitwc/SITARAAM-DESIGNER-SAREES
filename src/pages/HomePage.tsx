@@ -219,12 +219,7 @@ export function HomePage() {
             {/* Right Architectural Arch Frame */}
             <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[460px]">
-                {/* Offset Antique Gold Arch Border */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-3 -right-3 w-full h-full arch-frame border border-[#C6A15B]/70 pointer-events-none"
-                />
-                <div className="relative arch-frame overflow-hidden aspect-[4/5] shadow-2xl border-2 border-[#FFF8EA] bg-[#38251D]">
+                <div className="relative arch-frame overflow-hidden aspect-[4/5] shadow-2xl border-2 border-[#C6A15B]/80 ring-1 ring-[#C6A15B]/40 ring-offset-4 ring-offset-[#F8F1E5] bg-[#38251D]">
                   <img
                     src={heroMainImg}
                     alt={`${activeLook.title} — SITARAAM DESIGNER SAREES`}
