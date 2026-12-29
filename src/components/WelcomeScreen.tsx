@@ -41,7 +41,7 @@ export function WelcomeScreen() {
               <div className="p-1 flex flex-col items-center">
                 <svg
                   viewBox="0 0 220 36"
-                  className="w-40 sm:w-44 h-auto -mb-8 sm:-mb-9 overflow-visible"
+                  className="w-40 sm:w-44 h-auto -mb-10 sm:-mb-11 overflow-visible"
                   aria-hidden="true"
                 >
                   <defs>
