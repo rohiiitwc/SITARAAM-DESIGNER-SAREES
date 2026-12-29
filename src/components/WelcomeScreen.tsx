@@ -36,35 +36,13 @@ export function WelcomeScreen() {
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center gap-8 animate-fade-in">
           {/* Centered Open Heritage Welcome Layout */}
           <div className="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
-            {/* Left: Official Logo with Curved "Sarv Shreshth" Rainbow Arc + ESTD & REGD */}
+            {/* Left: Official Logo + ESTD & REGD */}
             <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-4 shrink-0">
               <div className="p-1 flex flex-col items-center">
-                <svg
-                  viewBox="0 0 220 36"
-                  className="w-40 sm:w-44 h-auto -mb-10 sm:-mb-11 overflow-visible"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <path id="welcome-sarv-arc" d="M 18,44 A 92,60 0 0,1 202,44" fill="none" />
-                  </defs>
-                  <text
-                    fill="#641B2E"
-                    fontSize="18"
-                    fontWeight="600"
-                    fontStyle="italic"
-                    fontFamily="'Cormorant Garamond', Georgia, serif"
-                    letterSpacing="2.5"
-                    wordSpacing="10"
-                  >
-                    <textPath href="#welcome-sarv-arc" startOffset="50%" textAnchor="middle">
-                      {'Sarv\u00A0\u00A0\u00A0\u00A0\u00A0Shresht'}
-                    </textPath>
-                  </text>
-                </svg>
                 <img
                   src={settings.logo_url || '/images/logo-transparent.svg'}
                   alt="SITARAAM DESIGNER SAREES"
-                  className="h-28 sm:h-32 w-auto object-contain"
+                  className="h-32 sm:h-36 w-auto object-contain"
                 />
               </div>
 

@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 70 370 325">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 34 370 361">
   <defs>
+    <path id="logo-sarv-arc" d="M 88,125 A 145,105 0 0,1 362,125" fill="none" />
     <style>
       @font-face {
         font-family: 'SitaraamLogoFont';
@@ -7,6 +8,10 @@
       }
     </style>
   </defs>
+  <!-- Sarv Shresht arc above lotus -->
+  <text fill="rgb(138,28,74)" font-size="25" font-weight="600" font-style="italic" font-family="Georgia, serif" letter-spacing="3.5">
+    <textPath href="#logo-sarv-arc" startOffset="50%" text-anchor="middle">Sarv&#160;&#160;&#160;&#160;&#160;Shresht</textPath>
+  </text>
   <!-- Outer lotus petals -->
   <g transform="matrix(0.212557, -1, 1, 0.212557, 0, 0)">
     <path d="M -198.219 267.133 C -240.035 229.72 -235.634 159.292 -198.218 102.07 C -160.805 159.293 -156.403 229.717 -198.219 267.133 Z" fill="rgb(229,57,53)" stroke="rgb(138,28,74)" stroke-width="3.301248" stroke-miterlimit="4" stroke-linejoin="miter"/>
