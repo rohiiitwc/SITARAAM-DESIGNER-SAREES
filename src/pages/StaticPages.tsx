@@ -3,12 +3,51 @@ import { useParams, Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
+const ABOUT_SHOWCASE = [
+  {
+    image: '/images/about-1.jpg',
+    eyebrow: '01 · Signature Boutique Display',
+    title: 'Graceful Drapes & Floral Zari Detailing',
+    text: 'Featured in our showroom alcove, this warm rust-terracotta saree with woven lotus motifs, an ornate gold zari border, and a textured golden brocade blouse reflects our eye for timeless, balanced styling.',
+  },
+  {
+    image: '/images/about-2.jpg',
+    eyebrow: '02 · Extensive Showroom Collection',
+    title: 'Every Shade & Weave Under One Roof',
+    text: 'Our shelves are thoughtfully organized with hundreds of sarees—from breathable daily-wear and travel-friendly drapes to vibrant festive and pastel collections—so every visitor can browse comfortably.',
+  },
+  {
+    image: '/images/about-3.jpg',
+    eyebrow: '03 · Heritage Artistry',
+    title: 'Traditional Kalamkari & Folk Motifs',
+    text: 'Inspired by classical Indian storytelling art, these drapes feature intricate figurative motifs, peacocks, and elephant-bordered weaves—curated for cultural gatherings and connoisseurs of traditional design.',
+  },
+  {
+    image: '/images/about-4.jpg',
+    eyebrow: '04 · Occasion & Function Wear',
+    title: 'Brocade Silks with Luminous Zari Borders',
+    text: 'Displayed side by side at our counter, these pastel, sage, and jewel-toned sarees combine delicate bird and floral patterns with rich antique gold zari borders for weddings, functions, and celebrations.',
+  },
+  {
+    image: '/images/about-5.jpg',
+    eyebrow: '05 · Bridal & Festive Sets',
+    title: 'Hand-Embellished Blouse Craftsmanship',
+    text: 'Each boxed festive and bridal saree set is paired with intricately embellished peacock and floral blouse work, bringing together rich colour palettes and celebratory elegance.',
+  },
+  {
+    image: '/images/about-6.jpg',
+    eyebrow: '06 · Contrast Pallu & Sheen',
+    title: 'Peacock-Teal & Crimson Contrast Weaves',
+    text: 'Unfolded across our table, this peacock-teal saree with delicate floral zari stripes and a bold crimson contrast border and pallu showcases the finish, drape, and vibrancy our boutique stands for.',
+  },
+];
+
 export function AboutPage() {
   const { settings } = useStore();
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#641B2E] font-medium">About Us</p>
+        <p className="text-xs uppercase tracking-[0.25em] text-[#641B2E] font-medium">About Us · Estd. 1997</p>
         <h1 className="font-serif text-4xl font-semibold text-[#38251D]">
           {settings.about_heading || 'Where Tradition Meets Timeless Elegance'}
         </h1>
@@ -17,9 +56,9 @@ export function AboutPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <img
-          src={settings.about_image || '/images/boutique-story.jpg'}
+          src={settings.about_image || '/images/about-2.jpg'}
           alt="SITARAAM DESIGNER SAREES Heritage Boutique"
-          className="rounded-xl shadow-lg border border-[#C6A15B]/40 aspect-[4/3] object-cover"
+          className="rounded-2xl shadow-lg border border-[#C6A15B]/40 aspect-[4/3] object-cover"
         />
         <div className="space-y-4 text-[#38251D]/85 leading-relaxed">
           <p>
@@ -33,12 +72,57 @@ export function AboutPage() {
             drapes for every cherished moment.
           </p>
           <div className="pt-2">
-            <Link to="/sarees" className="inline-block px-6 py-3 rounded bg-[#641B2E] text-[#FFF8EA] text-sm font-medium">
+            <Link to="/sarees" className="inline-block px-6 py-3 rounded-full bg-[#641B2E] text-[#FFF8EA] text-sm font-medium hover:bg-[#800020] transition-colors">
               Explore Our Sarees
             </Link>
           </div>
         </div>
       </div>
+
+      {/* Inside Our Boutique — 6 Photo Showcase */}
+      <section className="space-y-12 pt-8 border-t border-[#C6A15B]/30">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#641B2E] font-semibold">Inside Our Showroom</p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#38251D]">
+            Glimpses of SITARAAM DESIGNER SAREES
+          </h2>
+          <p className="text-sm text-[#38251D]/75">
+            Uttam Seva · Quality · Trust — explore the sarees and craftsmanship showcased in our boutique.
+          </p>
+        </div>
+
+        <div className="space-y-12">
+          {ABOUT_SHOWCASE.map((item, idx) => (
+            <article
+              key={item.title}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8F1E5] rounded-2xl p-5 sm:p-8 border border-[#C6A15B]/35 shadow-sm"
+            >
+              <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <div className="rounded-xl overflow-hidden border border-[#C6A15B]/40 aspect-[4/3] bg-white shadow-sm">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              </div>
+              <div className={`lg:col-span-6 space-y-3 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <p className="text-[11px] uppercase tracking-[0.24em] text-[#641B2E] font-semibold">
+                  {item.eyebrow}
+                </p>
+                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#38251D]">
+                  {item.title}
+                </h3>
+                <div className="zari-divider w-20" />
+                <p className="text-sm sm:text-base text-[#38251D]/85 leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
