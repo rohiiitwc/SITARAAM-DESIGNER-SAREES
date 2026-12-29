@@ -121,7 +121,7 @@ export function AdminDashboardPage() {
     if (user?.role === 'admin') {
       loadAll();
     }
-  }, [user, authLoading, navigate]);
+  }, [user, authLoading, navigate, tab]);
 
   useEffect(() => {
     setCmsForm(settings);
@@ -320,7 +320,7 @@ export function AdminDashboardPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id as Tab)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] ${
                 tab === t.id ? 'bg-[#641B2E] text-[#FFF8EA]' : 'bg-[#F8F1E5] text-[#38251D] hover:bg-[#C6A15B]/20'
               }`}
             >
@@ -590,12 +590,14 @@ export function AdminDashboardPage() {
       )}
 
       {/* ORDERS */}
-      {tab === 'orders' && (
+      {tab === 'orders' && (() => {
+        const displayOrders = orders.length > 0 ? orders : (stats?.recentOrders ?? []);
+        return (
         <div className="space-y-4">
-          {orders.length === 0 ? (
+          {displayOrders.length === 0 ? (
             <p className="text-sm text-[#38251D]/70">No orders placed yet.</p>
           ) : (
-            orders.map((o) => (
+            displayOrders.map((o) => (
               <div key={o.id} className="bg-[#F8F1E5] p-5 rounded-xl border border-[#C6A15B]/35 space-y-3">
                 <div className="flex flex-wrap justify-between gap-3 border-b border-[#C6A15B]/20 pb-3">
                   <div>
@@ -679,7 +681,8 @@ export function AdminDashboardPage() {
             ))
           )}
         </div>
-      )}
+        );
+      })()}
 
       {/* CUSTOMERS */}
       {tab === 'customers' && (

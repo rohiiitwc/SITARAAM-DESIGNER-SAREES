@@ -45,9 +45,19 @@ router.post('/upload', upload.array('images', 8), (req, res) => {
 router.get('/stats', (_req, res) => {
   const totalOrders = (db.prepare('SELECT COUNT(*) as c FROM orders').get() as { c: number }).c;
   const totalProducts = (db.prepare('SELECT COUNT(*) as c FROM products').get() as { c: number }).c;
-  const totalCustomers = (
+  const registeredCustomers = (
     db.prepare("SELECT COUNT(*) as c FROM users WHERE role = 'customer'").get() as { c: number }
   ).c;
+  const guestOrderCustomers = (
+    db
+      .prepare(
+        `SELECT COUNT(DISTINCT LOWER(customer_email)) as c
+         FROM orders
+         WHERE LOWER(customer_email) NOT IN (SELECT LOWER(email) FROM users WHERE role = 'customer')`
+      )
+      .get() as { c: number }
+  ).c;
+  const totalCustomers = registeredCustomers + guestOrderCustomers;
   const totalSales = (
     db.prepare("SELECT COALESCE(SUM(total_amount), 0) as s FROM orders WHERE order_status != 'cancelled'").get() as {
       s: number;
@@ -271,19 +281,36 @@ router.put('/orders/:id', (req, res) => {
 
 // Customers Management
 router.get('/customers', (_req, res) => {
-  const customers = db
+  const registered = db
     .prepare(
       `SELECT u.id, u.name, u.email, u.phone, u.created_at,
               COUNT(o.id) as order_count,
               COALESCE(SUM(CASE WHEN o.order_status != 'cancelled' THEN o.total_amount ELSE 0 END), 0) as total_spent
        FROM users u
-       LEFT JOIN orders o ON u.id = o.user_id
+       LEFT JOIN orders o ON u.id = o.user_id OR LOWER(u.email) = LOWER(o.customer_email)
        WHERE u.role = 'customer'
        GROUP BY u.id
        ORDER BY u.created_at DESC`
     )
     .all();
-  res.json({ customers });
+
+  const guestCustomers = db
+    .prepare(
+      `SELECT -MIN(id) as id,
+              MAX(customer_name) as name,
+              LOWER(customer_email) as email,
+              MAX(customer_phone) as phone,
+              MIN(created_at) as created_at,
+              COUNT(id) as order_count,
+              COALESCE(SUM(CASE WHEN order_status != 'cancelled' THEN total_amount ELSE 0 END), 0) as total_spent
+       FROM orders
+       WHERE LOWER(customer_email) NOT IN (SELECT LOWER(email) FROM users WHERE role = 'customer')
+       GROUP BY LOWER(customer_email)
+       ORDER BY created_at DESC`
+    )
+    .all();
+
+  res.json({ customers: [...registered, ...guestCustomers] });
 });
 
 // Site Settings & CMS
