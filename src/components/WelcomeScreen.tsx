@@ -57,7 +57,7 @@ export function WelcomeScreen() {
                     wordSpacing="10"
                   >
                     <textPath href="#welcome-sarv-arc" startOffset="50%" textAnchor="middle">
-                      {'Sarv\u00A0\u00A0\u00A0\u00A0\u00A0Shreshth'}
+                      {'Sarv\u00A0\u00A0\u00A0\u00A0\u00A0Shresht'}
                     </textPath>
                   </text>
                 </svg>
@@ -79,7 +79,7 @@ export function WelcomeScreen() {
                 {/* English */}
                 <div>
                   <p className="font-display italic text-base sm:text-lg text-[#9E7832] font-semibold tracking-wide leading-tight">
-                    Sarv Shreshth
+                    Sarv Shresht
                   </p>
                   <h1 className="font-serif text-lg sm:text-xl md:text-[23px] font-bold tracking-[0.05em] text-[#580B6B] sm:whitespace-nowrap leading-tight -mt-0.5">
                     SITARAAM DESIGNER SAREES

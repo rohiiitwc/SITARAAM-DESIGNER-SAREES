@@ -124,7 +124,7 @@ export function Header() {
             <Link
               to="/"
               className="flex flex-col items-center justify-center text-center group focus-visible:outline-2 focus-visible:outline-[#641B2E] rounded"
-              aria-label="SITARAAM DESIGNER SAREES — Sarv Shreshth"
+              aria-label="SITARAAM DESIGNER SAREES — Sarv Shresht"
             >
               <div className="flex items-center gap-2 sm:gap-3">
                 <img
@@ -139,7 +139,7 @@ export function Header() {
                     <span className="text-[#641B2E] font-light ml-1.5">||</span>
                   </span>
                   <span className="font-display italic text-xs md:text-sm tracking-[0.18em] text-[#641B2E] -mt-0.5">
-                    Sarv Shreshth
+                    Sarv Shresht
                   </span>
                 </div>
               </div>
@@ -274,7 +274,7 @@ export function Header() {
                 <span className="font-serif text-xs font-semibold tracking-wider text-[#38251D]">
                   SITARAAM DESIGNER SAREES
                 </span>
-                <span className="font-display italic text-xs text-[#641B2E]">Sarv Shreshth</span>
+                <span className="font-display italic text-xs text-[#641B2E]">Sarv Shresht</span>
               </div>
             </div>
             <button
@@ -329,7 +329,7 @@ export function Header() {
           </nav>
 
           <div className="p-5 bg-[#641B2E] text-[#FFF8EA] text-xs tracking-[0.2em] uppercase text-center">
-            Sarv Shreshth · Traditional Indian Sarees
+            Sarv Shresht · Traditional Indian Sarees
           </div>
         </div>
       </dialog>
