@@ -57,7 +57,7 @@ export function WelcomeScreen() {
                     wordSpacing="10"
                   >
                     <textPath href="#welcome-sarv-arc" startOffset="50%" textAnchor="middle">
-                      Sarv Shreshth
+                      {'Sarv\u00A0\u00A0\u00A0\u00A0\u00A0Shreshth'}
                     </textPath>
                   </text>
                 </svg>
