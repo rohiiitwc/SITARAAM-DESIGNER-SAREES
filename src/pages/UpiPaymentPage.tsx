@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Clock, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { Clock, ShieldCheck, AlertTriangle, ExternalLink } from 'lucide-react';
 import { apiFetch, formatINR } from '../lib/api';
 import { useStore } from '../context/StoreContext';
 import type { Order } from '../types';
@@ -24,6 +24,8 @@ const UPI_QR_OPTIONS = {
   PHONEPE: { label: 'PhonePe', qr: '/images/phonepe-upi-qr.jpg' },
   PAYTM: { label: 'Paytm', qr: '/images/paytm-upi-qr.jpg' },
 } as const;
+
+const SMEPAY_11499_LINK = 'https://link.smepay.in/@sitaraamdesignersarees/zj27rrq';
 
 export function UpiPaymentPage() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -109,6 +111,7 @@ export function UpiPaymentPage() {
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const secs = String(secondsLeft % 60).padStart(2, '0');
   const progressPct = (secondsLeft / 300) * 100;
+  const isSpecialAmount = Math.round(session.totalAmount) === 11499;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -209,6 +212,9 @@ export function UpiPaymentPage() {
                 onClick={() => {
                   setUpiApp(key);
                   setError('');
+                  if (isSpecialAmount) {
+                    window.open(SMEPAY_11499_LINK, '_blank', 'noopener,noreferrer');
+                  }
                 }}
                 className={`py-3 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   upiApp === key
@@ -225,6 +231,21 @@ export function UpiPaymentPage() {
         {/* Step 2: Show QR Code, Delivery Details & UTR ONLY after user selects an app */}
         {upiApp && (
           <div className="space-y-6 animate-fade-in">
+            {isSpecialAmount && (
+              <div className="max-w-md mx-auto text-center space-y-2 p-4 rounded-xl bg-white border border-[#C6A15B]/60 shadow-sm">
+                <p className="text-xs font-medium text-[#38251D]/80">
+                  Direct {UPI_QR_OPTIONS[upiApp].label} Payment Link for {formatINR(11499)}:
+                </p>
+                <a
+                  href={SMEPAY_11499_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#234B38] text-[#FFF8EA] text-xs uppercase tracking-widest font-semibold hover:bg-[#1a3829] transition-colors"
+                >
+                  Pay {formatINR(11499)} via {UPI_QR_OPTIONS[upiApp].label} <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
             <div className="w-60 h-60 mx-auto rounded-2xl overflow-hidden bg-white p-3 border-2 border-[#C6A15B]/55 shadow-md">
               <img
                 src={UPI_QR_OPTIONS[upiApp].qr}
