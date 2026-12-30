@@ -60,14 +60,14 @@ export function AboutPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start bg-[#F8F1E5] rounded-2xl p-6 sm:p-8 border border-[#C6A15B]/45 shadow-sm">
-          {/* Left Side: Founder Photo */}
+          {/* Left Side: Founder Photo (no border, seamless site background) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <figure className="bg-[#FFF8EA] rounded-2xl p-3 border border-[#C6A15B]/50 shadow-md">
-              <div className="rounded-xl overflow-hidden bg-white">
+            <figure className="bg-transparent">
+              <div className="overflow-hidden bg-[#F8F1E5]">
                 <img
                   src="/images/founder-seetharamaiah.jpg"
                   alt="Shree Gajula Seetharamaiah, Founder of SITARAAM DESIGNER SAREES"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-cover mix-blend-multiply"
                 />
               </div>
               <figcaption className="pt-3 pb-1 text-center space-y-0.5">
