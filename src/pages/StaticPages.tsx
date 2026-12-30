@@ -63,7 +63,7 @@ export function AboutPage() {
                 className="w-full h-auto object-contain"
               />
               <figcaption className="pt-3 pb-1 text-center space-y-0.5">
-                <p className="font-serif text-lg font-semibold text-[#641B2E]">Shree Gajula Seetharamaiah</p>
+                <p className="font-serif text-lg font-semibold text-[#234B38]">Shree Gajula Seetharamaiah</p>
                 <p className="text-xs uppercase tracking-[0.18em] text-[#38251D]/70 font-medium">
                   Founder · Estd. 1997
                 </p>
