@@ -58,7 +58,7 @@ export function AboutPage() {
           <div className="lg:col-span-4 lg:sticky lg:top-28">
             <figure className="bg-transparent">
               <img
-                src="/images/founder-seetharamaiah.png"
+                src="/images/founder-seetharamaiah.jpg"
                 alt="Shree Gajula Seetharamaiah, Founder of SITARAAM DESIGNER SAREES"
                 className="w-full h-auto object-contain"
               />
