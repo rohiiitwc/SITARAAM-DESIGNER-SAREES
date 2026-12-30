@@ -13,7 +13,7 @@
     <textPath href="#logo-sarv-arc" startOffset="31%" text-anchor="middle">Sarv</textPath>
   </text>
   <text fill="rgb(138,28,74)" font-size="25" font-weight="600" font-style="italic" font-family="Georgia, serif" letter-spacing="3.5">
-    <textPath href="#logo-sarv-arc" startOffset="71%" text-anchor="middle">Shresht</textPath>
+    <textPath href="#logo-sarv-arc" startOffset="76%" text-anchor="middle">Shresht</textPath>
   </text>
   <!-- Outer lotus petals -->
   <g transform="matrix(0.212557, -1, 1, 0.212557, 0, 0)">
