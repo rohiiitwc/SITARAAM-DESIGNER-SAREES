@@ -46,21 +46,137 @@ export function AboutPage() {
   const { settings } = useStore();
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#641B2E] font-medium">About Us · Estd. 1997</p>
-        <h1 className="font-serif text-4xl font-semibold text-[#38251D]">
-          {settings.about_heading || 'Where Tradition Meets Timeless Elegance'}
-        </h1>
-        <div className="zari-divider w-32 mx-auto" />
-      </div>
+      {/* 1st Section: Our Story & Founder Portrait (Photo Left, Story Right) */}
+      <section className="space-y-8">
+        <div className="text-center max-w-3xl mx-auto space-y-2.5">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#641B2E] font-medium">About Us · Estd. 1997</p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#38251D]">
+            Our Story – A Legacy of Trust Since 1997
+          </h1>
+          <p className="font-serif italic text-lg sm:text-xl text-[#641B2E]">
+            Rooted in Tradition. Growing with Trust.
+          </p>
+          <div className="zari-divider w-36 mx-auto pt-1" />
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start bg-[#F8F1E5] rounded-2xl p-6 sm:p-8 border border-[#C6A15B]/45 shadow-sm">
+          {/* Left Side: Founder Photo */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <figure className="bg-[#FFF8EA] rounded-2xl p-3 border border-[#C6A15B]/50 shadow-md">
+              <div className="rounded-xl overflow-hidden bg-white">
+                <img
+                  src="/images/founder-seetharamaiah.jpg"
+                  alt="Shree Gajula Seetharamaiah, Founder of SITARAAM DESIGNER SAREES"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+              <figcaption className="pt-3 pb-1 text-center space-y-0.5">
+                <p className="font-serif text-lg font-semibold text-[#641B2E]">Shree Gajula Seetharamaiah</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-[#38251D]/70 font-medium">
+                  Founder · Estd. 1997
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Right Side: Full Story */}
+          <div className="lg:col-span-8 space-y-6 text-[#38251D]/90 leading-relaxed text-[15px]">
+            <div className="space-y-3">
+              <p>
+                Every great journey begins with a vision. The journey of{' '}
+                <strong className="text-[#641B2E]">SITARAAM DESIGNER SAREES</strong> began in 1997 with the vision and
+                determination of our founder, <strong className="text-[#38251D]">Shree Gajula Seetharamaiah</strong>.
+              </p>
+              <p>
+                What started as a humble saree business serving local communities gradually grew into a trusted name
+                among saree lovers. With dedication, perseverance, and the continued support of our customers, the
+                business expanded beyond local areas into neighbouring towns and major cities.
+              </p>
+              <p>
+                Over the years, this journey has been shaped by the love, confidence, and trust of countless customers
+                across Andhra Pradesh and Telangana.
+              </p>
+            </div>
+
+            <div className="space-y-2.5 pt-4 border-t border-[#C6A15B]/30">
+              <h2 className="font-serif text-2xl font-semibold text-[#641B2E]">Our Journey</h2>
+              <p>
+                From our humble beginnings in 1997 to our growing presence across towns and cities, our journey
+                represents years of dedication, heartfelt customer relationships, and an enduring passion for sarees.
+              </p>
+              <p>
+                Our founder, Shree Gajula Seetharamaiah, laid the foundation of this business with a simple yet powerful
+                vision: to build a saree destination that people could trust and return to with confidence.
+              </p>
+              <p>
+                Today, that vision continues to inspire us as we connect with customers across regions, bringing the
+                beauty and elegance of sarees closer to every generation.
+              </p>
+            </div>
+
+            <div className="space-y-2.5 pt-4 border-t border-[#C6A15B]/30">
+              <h2 className="font-serif text-2xl font-semibold text-[#641B2E]">Our Philosophy</h2>
+              <p>
+                At SITARAAM DESIGNER SAREES, we believe that a saree is more than just an outfit—it represents culture,
+                tradition, elegance, celebration, and timeless beauty.
+              </p>
+              <p>
+                We cherish the traditions that make Indian sarees special while embracing the evolving preferences of
+                today&apos;s saree lovers. Our focus is on building lasting customer relationships and making every
+                shopping experience memorable.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#C6A15B]/30">
+              <div className="space-y-2 bg-[#FFF8EA] p-5 rounded-xl border border-[#C6A15B]/35">
+                <h2 className="font-serif text-xl font-semibold text-[#641B2E]">Our Vision</h2>
+                <p className="text-sm text-[#38251D]/85">
+                  To become a trusted and recognised destination for saree lovers across India, carrying forward our
+                  traditional roots while growing with changing times and customer preferences.
+                </p>
+              </div>
+              <div className="space-y-2 bg-[#FFF8EA] p-5 rounded-xl border border-[#C6A15B]/35">
+                <h2 className="font-serif text-xl font-semibold text-[#641B2E]">Our Mission</h2>
+                <ul className="space-y-1.5 text-sm text-[#38251D]/85 list-disc pl-4">
+                  <li>To bring beautiful saree collections closer to customers.</li>
+                  <li>To maintain the trust and relationships built over the years.</li>
+                  <li>To celebrate the richness of Indian saree traditions.</li>
+                  <li>To grow continuously while staying connected to our roots.</li>
+                  <li>To make every customer feel valued and appreciated.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-[#C6A15B]/30">
+              <h2 className="font-serif text-2xl font-semibold text-[#641B2E]">
+                More Than a Business – A Legacy of Trust
+              </h2>
+              <p>
+                From local beginnings to a growing presence across Andhra Pradesh and Telangana, our journey has always
+                been about people, relationships, and trust.
+              </p>
+              <p>
+                Every customer who has supported us has become a part of our story. As we continue moving forward, we
+                remain grateful for the journey so far and excited for the future.
+              </p>
+              <p className="font-serif text-lg font-semibold text-[#641B2E] pt-1">
+                SITARAAM DESIGNER SAREES – Celebrating Tradition, Continuing the Legacy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center pt-4 border-t border-[#C6A15B]/30">
         <img
           src={settings.about_image || '/images/about-2.jpg'}
           alt="SITARAAM DESIGNER SAREES Heritage Boutique"
           className="rounded-2xl shadow-lg border border-[#C6A15B]/40 aspect-[4/3] object-cover"
         />
         <div className="space-y-4 text-[#38251D]/85 leading-relaxed">
+          <h2 className="font-serif text-3xl font-semibold text-[#38251D]">
+            {settings.about_heading || 'Where Tradition Meets Timeless Elegance'}
+          </h2>
           <p>
             {settings.about_description ||
               'At SITARAAM DESIGNER SAREES, we celebrate the beauty of Indian traditions through carefully selected sarees that reflect elegance, culture and craftsmanship. Every collection brings together timeless designs and the charm of traditional Indian fashion.'}
