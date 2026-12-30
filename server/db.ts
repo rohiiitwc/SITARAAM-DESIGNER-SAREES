@@ -502,10 +502,10 @@ function seedInitialData() {
     about_description:
       'At SITARAAM DESIGNER SAREES, we celebrate the beauty of Indian traditions through carefully selected sarees that reflect elegance, culture and craftsmanship. Every collection brings together timeless designs and the charm of traditional Indian fashion.',
     about_image: '/images/boutique-story.jpg',
-    contact_address: '[Business Address Placeholder — Update in Admin Dashboard]',
-    contact_phone: '[Phone Number Placeholder — Update in Admin Dashboard]',
-    contact_email: '[Email Placeholder — Update in Admin Dashboard]',
-    whatsapp_number: '910000000000',
+    contact_address: 'KORAMENUGUNTA, TIRUPATI, ANDHRA PRADESH',
+    contact_phone: '+91 92999 50265',
+    contact_email: 'sitaraamgroups23.co.in@gmail.com',
+    whatsapp_number: '+91 86396 76529',
     instagram_url: 'https://instagram.com',
     facebook_url: 'https://facebook.com',
     youtube_url: 'https://youtube.com',
@@ -520,4 +520,13 @@ function seedInitialData() {
   for (const [k, v] of Object.entries(defaultSettings)) {
     insertSetting.run(k, v);
   }
+
+  // Upgrade legacy placeholder settings if present
+  const updatePlaceholder = db.prepare(
+    "UPDATE site_settings SET value = ? WHERE key = ? AND (value LIKE '[%' OR value = '910000000000')"
+  );
+  updatePlaceholder.run(defaultSettings.contact_address, 'contact_address');
+  updatePlaceholder.run(defaultSettings.contact_phone, 'contact_phone');
+  updatePlaceholder.run(defaultSettings.contact_email, 'contact_email');
+  updatePlaceholder.run(defaultSettings.whatsapp_number, 'whatsapp_number');
 }

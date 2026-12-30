@@ -83,6 +83,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     hero_subheading:
       'Discover the timeless beauty of Indian sarees, where every weave tells a story of heritage, grace and craftsmanship.',
     hero_image: '/images/hero-saree.jpg',
+    about_heading: 'Where Tradition Meets Timeless Elegance',
+    about_description:
+      'At SITARAAM DESIGNER SAREES, we celebrate the beauty of Indian traditions through carefully selected sarees that reflect elegance, culture and craftsmanship. Every collection brings together timeless designs and the charm of traditional Indian fashion.',
+    about_image: '/images/boutique-story.jpg',
+    contact_address: 'KORAMENUGUNTA, TIRUPATI, ANDHRA PRADESH',
+    contact_phone: '+91 92999 50265',
+    contact_email: 'sitaraamgroups23.co.in@gmail.com',
+    whatsapp_number: '+91 86396 76529',
+    instagram_url: 'https://instagram.com',
+    facebook_url: 'https://facebook.com',
+    youtube_url: 'https://youtube.com',
+    cod_enabled: 'true',
     free_shipping_threshold: '2999',
     delivery_charge: '149',
   });
