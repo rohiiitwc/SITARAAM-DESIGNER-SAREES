@@ -79,15 +79,15 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-[#F8F1E5]/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C6A15B] shrink-0 mt-1" />
-                <span>{settings.contact_address || '[Business Address Placeholder — Update in Admin Dashboard]'}</span>
+                <span>{settings.contact_address || 'KORAMENUGUNTA, TIRUPATI, ANDHRA PRADESH'}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-[#C6A15B] shrink-0 mt-1" />
-                <span>{settings.contact_phone || '[Phone Number Placeholder — Update in Admin Dashboard]'}</span>
+                <span>{settings.contact_phone || '+91 92999 50265'}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-[#C6A15B] shrink-0 mt-1" />
-                <span>{settings.contact_email || '[Email Placeholder — Update in Admin Dashboard]'}</span>
+                <span>{settings.contact_email || 'sitaraamgroups23.co.in@gmail.com'}</span>
               </li>
             </ul>
           </div>

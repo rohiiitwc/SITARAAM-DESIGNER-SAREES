@@ -239,7 +239,7 @@ export function ContactPage() {
   const { settings } = useStore();
   const [sent, setSent] = useState(false);
 
-  const whatsappNum = (settings.whatsapp_number || '910000000000').replace(/\D/g, '');
+  const whatsappNum = (settings.whatsapp_number || '918639676529').replace(/\D/g, '');
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
@@ -257,15 +257,15 @@ export function ContactPage() {
           <div className="space-y-4 text-sm">
             <div className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-[#641B2E] shrink-0 mt-0.5" />
-              <span>{settings.contact_address || '[Business Address Placeholder]'}</span>
+              <span>{settings.contact_address || 'KORAMENUGUNTA, TIRUPATI, ANDHRA PRADESH'}</span>
             </div>
             <div className="flex items-start gap-3">
               <Phone className="w-5 h-5 text-[#641B2E] shrink-0 mt-0.5" />
-              <span>{settings.contact_phone || '[Phone Number Placeholder]'}</span>
+              <span>{settings.contact_phone || '+91 92999 50265'}</span>
             </div>
             <div className="flex items-start gap-3">
               <Mail className="w-5 h-5 text-[#641B2E] shrink-0 mt-0.5" />
-              <span>{settings.contact_email || '[Email Placeholder]'}</span>
+              <span>{settings.contact_email || 'sitaraamgroups23.co.in@gmail.com'}</span>
             </div>
           </div>
 

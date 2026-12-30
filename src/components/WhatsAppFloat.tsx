@@ -3,7 +3,7 @@ import { useStore } from '../context/StoreContext';
 
 export function WhatsAppFloat() {
   const { settings } = useStore();
-  const phone = (settings.whatsapp_number || '910000000000').replace(/\D/g, '');
+  const phone = (settings.whatsapp_number || '918639676529').replace(/\D/g, '');
   const message = encodeURIComponent('Namaste! I would like to inquire about a saree from SITARAAM DESIGNER SAREES.');
 
   return (
