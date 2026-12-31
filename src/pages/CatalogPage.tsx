@@ -115,7 +115,7 @@ export function CatalogPage() {
       }
     : isBestSeller
     ? {
-        eyebrow: 'Most Cherished · Boutique Favorites',
+        eyebrow: 'Most Cherished · Store Favorites',
         title: 'Best-Selling Sarees',
         subtitle: 'Timeless weaves loved for weddings, receptions, and auspicious celebrations.',
         image: '/images/saree-wedding-bridal.jpg',

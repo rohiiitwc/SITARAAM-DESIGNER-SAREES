@@ -6,7 +6,7 @@ import { useStore } from '../context/StoreContext';
 const ABOUT_SHOWCASE = [
   {
     image: '/images/about-1.jpg',
-    eyebrow: '01 · Signature Boutique Display',
+    eyebrow: '01 · Signature Store Display',
     title: 'Graceful Drapes & Floral Zari Detailing',
     text: 'Featured in our showroom alcove, this warm rust-terracotta saree with woven lotus motifs, an ornate gold zari border, and a textured golden brocade blouse reflects our eye for timeless, balanced styling.',
   },
@@ -32,7 +32,7 @@ const ABOUT_SHOWCASE = [
     image: '/images/about-6.jpg',
     eyebrow: '05 · Contrast Pallu & Sheen',
     title: 'Peacock-Teal & Crimson Contrast Weaves',
-    text: 'Unfolded across our table, this peacock-teal saree with delicate floral zari stripes and a bold crimson contrast border and pallu showcases the finish, drape, and vibrancy our boutique stands for.',
+    text: 'Unfolded across our table, this peacock-teal saree with delicate floral zari stripes and a bold crimson contrast border and pallu showcases the finish, drape, and vibrancy our store stands for.',
   },
 ];
 
@@ -162,7 +162,7 @@ export function AboutPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center pt-4 border-t border-[#C6A15B]/30">
         <img
           src={settings.about_image || '/images/about-2.jpg'}
-          alt="SITARAAM DESIGNER SAREES Heritage Boutique"
+          alt="SITARAAM DESIGNER SAREES Heritage Store"
           className="rounded-2xl shadow-lg border border-[#C6A15B]/40 aspect-[4/3] object-cover"
         />
         <div className="space-y-4 text-[#38251D]/85 leading-relaxed">
@@ -174,7 +174,7 @@ export function AboutPage() {
               'At SITARAAM DESIGNER SAREES, we celebrate the beauty of Indian traditions through carefully selected sarees that reflect elegance, culture and craftsmanship. Every collection brings together timeless designs and the charm of traditional Indian fashion.'}
           </p>
           <p>
-            As a family-owned ethnic wear boutique dedicated exclusively to traditional Indian sarees, we curate
+            As a family-owned ethnic wear store dedicated exclusively to traditional Indian sarees, we curate
             Kanjivaram Silk, Banarasi Silk, Bridal Pattu, Soft Silk, and Handloom Cotton sarees across function wear,
             party wear, daily-use wear, occasional wear, travel-friendly wear, bridal, festive, and graceful everyday
             drapes for every cherished moment.
@@ -195,7 +195,7 @@ export function AboutPage() {
             Glimpses of SITARAAM DESIGNER SAREES
           </h2>
           <p className="text-sm text-[#38251D]/75">
-            Uttam Seva · Quality · Trust — explore the sarees and craftsmanship showcased in our boutique.
+            Uttam Seva · Quality · Trust — explore the sarees and craftsmanship showcased in our store.
           </p>
         </div>
 
@@ -250,7 +250,7 @@ export function ContactPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="bg-[#F8F1E5] p-6 sm:p-8 rounded-xl border border-[#C6A15B]/40 space-y-5">
-          <h2 className="font-serif text-2xl font-semibold text-[#641B2E]">Boutique Details</h2>
+          <h2 className="font-serif text-2xl font-semibold text-[#641B2E]">Store Details</h2>
           <p className="text-xs text-[#38251D]/65">
             (Business contact details below can be updated anytime in the Admin Dashboard → Website Content.)
           </p>

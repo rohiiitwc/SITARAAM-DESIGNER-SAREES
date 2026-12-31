@@ -514,7 +514,7 @@ function seedInitialData() {
       'Lakshmi Narayanan',
       'Bengaluru, Karnataka',
       'Bridal Pattu Saree',
-      'A wonderful family-owned boutique experience online. The deep green bridal pattu saree exceeded our expectations for the muhurtham.',
+      'A wonderful family-owned store experience online. The deep green bridal pattu saree exceeded our expectations for the muhurtham.',
       5
     );
   }

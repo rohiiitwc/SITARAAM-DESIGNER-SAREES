@@ -90,7 +90,7 @@ const WHY_CHOOSE_US = [
   {
     icon: HeartHandshake,
     title: 'Customer-Focused Service',
-    desc: 'A trustworthy family-owned boutique offering attentive guidance, secure checkout, and careful packaging.',
+    desc: 'A trustworthy family-owned store offering attentive guidance, secure checkout, and careful packaging.',
   },
 ];
 
@@ -383,7 +383,7 @@ export function HomePage() {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#C6A15B]/45 aspect-[4/3]">
                 <img
                   src={settings.about_image || '/images/boutique-story.jpg'}
-                  alt="SITARAAM DESIGNER SAREES Traditional Boutique"
+                  alt="SITARAAM DESIGNER SAREES Traditional Store"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />

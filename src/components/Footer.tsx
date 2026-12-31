@@ -19,7 +19,7 @@ export function Footer() {
               />
             </div>
             <p className="text-sm text-[#F8F1E5]/80 leading-relaxed font-light">
-              A trusted family-owned boutique celebrating traditional Indian sarees—where heritage weaves, rich
+              A trusted family-owned store celebrating traditional Indian sarees—where heritage weaves, rich
               craftsmanship, and timeless grace come together.
             </p>
             <div className="flex items-center gap-2.5 pt-1 text-xs">
@@ -75,7 +75,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-serif text-lg text-[#C6A15B] mb-4 tracking-wide">Contact Boutique</h3>
+            <h3 className="font-serif text-lg text-[#C6A15B] mb-4 tracking-wide">Contact Store</h3>
             <ul className="space-y-3 text-sm text-[#F8F1E5]/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C6A15B] shrink-0 mt-1" />
