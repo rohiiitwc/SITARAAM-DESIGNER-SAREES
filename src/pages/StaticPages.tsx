@@ -206,12 +206,12 @@ export function AboutPage() {
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8F1E5] rounded-2xl p-5 sm:p-8 border border-[#C6A15B]/35 shadow-sm"
             >
               <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <div className="rounded-xl overflow-hidden border border-[#C6A15B]/40 bg-[#FFF8EA] shadow-sm flex items-center justify-center">
+                <div className="w-fit max-w-full mx-auto rounded-xl overflow-hidden border border-[#C6A15B]/40 bg-[#FFF8EA] shadow-sm">
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="w-full max-h-[540px] object-contain hover:scale-[1.02] transition-transform duration-700"
+                    className="block max-h-[540px] w-auto max-w-full object-contain hover:scale-[1.02] transition-transform duration-700"
                   />
                 </div>
               </div>
