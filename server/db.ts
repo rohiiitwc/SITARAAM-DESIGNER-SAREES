@@ -97,8 +97,23 @@ export function initDatabase() {
       tracking_number TEXT,
       razorpay_order_id TEXT,
       razorpay_payment_id TEXT,
+      smepay_order_id TEXT,
+      smepay_slug TEXT,
+      smepay_payment_url TEXT,
+      smepay_transaction_id TEXT,
+      inventory_deducted INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS smepay_webhook_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      event_key TEXT NOT NULL UNIQUE,
+      ref_id TEXT NOT NULL,
+      transaction_id TEXT,
+      status TEXT NOT NULL,
+      payload TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
     CREATE TABLE IF NOT EXISTS order_items (
@@ -133,6 +148,21 @@ export function initDatabase() {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+
+  // Ensure SMEPay columns exist on pre-existing orders tables
+  const orderCols = (db.prepare('PRAGMA table_info(orders)').all() as Array<{ name: string }>).map((c) => c.name);
+  const migrations: Array<[string, string]> = [
+    ['smepay_order_id', 'TEXT'],
+    ['smepay_slug', 'TEXT'],
+    ['smepay_payment_url', 'TEXT'],
+    ['smepay_transaction_id', 'TEXT'],
+    ['inventory_deducted', 'INTEGER NOT NULL DEFAULT 0'],
+  ];
+  for (const [col, def] of migrations) {
+    if (!orderCols.includes(col)) {
+      db.exec(`ALTER TABLE orders ADD COLUMN ${col} ${def}`);
+    }
+  }
 
   seedInitialData();
 }

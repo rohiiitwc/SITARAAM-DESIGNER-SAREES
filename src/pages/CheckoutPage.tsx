@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, CreditCard, Smartphone, Landmark, Banknote, AlertCircle } from 'lucide-react';
+import { ShieldCheck, CreditCard, Smartphone, Landmark, Banknote, AlertCircle, ExternalLink, Loader2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { apiFetch, formatINR } from '../lib/api';
 import type { Address, Order } from '../types';
@@ -11,6 +11,11 @@ declare global {
       open: () => void;
       on: (event: string, cb: (resp: unknown) => void) => void;
     };
+    smepayCheckout?: (options: {
+      slug: string;
+      onSuccess?: (data?: unknown) => void;
+      onFailure?: (data?: unknown) => void;
+    }) => void;
   }
 }
 
@@ -26,12 +31,16 @@ export function CheckoutPage() {
   const navigate = useNavigate();
 
   const [paymentConfig, setPaymentConfig] = useState<{
+    smepayEnabled: boolean;
+    smepayEnv?: string;
     razorpayEnabled: boolean;
     razorpayKeyId: string | null;
     codEnabled: boolean;
     freeShippingThreshold: number;
     deliveryCharge: number;
   }>({
+    smepayEnabled: false,
+    smepayEnv: 'production',
     razorpayEnabled: false,
     razorpayKeyId: null,
     codEnabled: true,
@@ -52,12 +61,25 @@ export function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [upiTabUrl, setUpiTabUrl] = useState<string | null>(null);
+  const [smepaySession, setSmepaySession] = useState<{
+    orderNumber: string;
+    paymentUrl: string | null;
+    orderSlug: string;
+    statusText: string;
+  } | null>(null);
+  const pollTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     apiFetch<typeof paymentConfig>('/api/orders/payment-config')
       .then((cfg) => {
         setPaymentConfig(cfg);
-        if (cfg.razorpayEnabled) {
+        if (cfg.smepayEnabled || cfg.razorpayEnabled) {
           setPaymentMethod('UPI');
         } else if (cfg.codEnabled) {
           setPaymentMethod('COD');
@@ -115,6 +137,45 @@ export function CheckoutPage() {
     }
   };
 
+  const verifySmepayStatusOnce = async (orderNumber: string) => {
+    try {
+      const status = await apiFetch<{
+        orderNumber: string;
+        paymentStatus: string;
+        orderStatus: string;
+        smepayStatus: string;
+      }>(`/api/orders/smepay-status/${encodeURIComponent(orderNumber)}`);
+
+      if (status.paymentStatus === 'paid') {
+        if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+        clearCart();
+        navigate(`/order-confirmation/${status.orderNumber}`);
+        return true;
+      }
+      if (status.paymentStatus === 'failed' || status.smepayStatus === 'EXPIRED') {
+        if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+        setSmepaySession(null);
+        setSubmitting(false);
+        setError(
+          status.smepayStatus === 'EXPIRED'
+            ? 'Payment session expired. Please click Pay Now to generate a fresh payment link.'
+            : 'Payment was not completed or failed. Please try again.'
+        );
+        return true;
+      }
+    } catch {
+      // keep polling on transient network error
+    }
+    return false;
+  };
+
+  const startSmepayPolling = (orderNumber: string) => {
+    if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+    pollTimerRef.current = window.setInterval(() => {
+      verifySmepayStatusOnce(orderNumber);
+    }, 3000);
+  };
+
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -141,6 +202,53 @@ export function CheckoutPage() {
         });
         clearCart();
         navigate(`/order-confirmation/${res.order.order_number}`);
+        return;
+      }
+
+      if (paymentMethod === 'UPI' && paymentConfig.smepayEnabled) {
+        const res = await apiFetch<{
+          orderNumber: string;
+          totalAmount: number;
+          orderSlug: string;
+          paymentUrl: string | null;
+          smepayOrderId: string;
+        }>('/api/orders/create-smepay-order', {
+          method: 'POST',
+          body: JSON.stringify({
+            items: itemsPayload,
+            customerName,
+            customerEmail,
+            customerPhone,
+            shippingAddress,
+            city,
+            state,
+            pincode,
+          }),
+        });
+
+        setSmepaySession({
+          orderNumber: res.orderNumber,
+          paymentUrl: res.paymentUrl,
+          orderSlug: res.orderSlug,
+          statusText: 'Waiting for authoritative SMEPay payment confirmation...',
+        });
+        startSmepayPolling(res.orderNumber);
+
+        if (window.smepayCheckout) {
+          window.smepayCheckout({
+            slug: res.orderSlug,
+            onSuccess: () => {
+              // Never trust frontend callback alone — verify authoritatively with backend
+              verifySmepayStatusOnce(res.orderNumber);
+            },
+            onFailure: () => {
+              verifySmepayStatusOnce(res.orderNumber);
+            },
+          });
+        } else if (res.paymentUrl) {
+          window.open(res.paymentUrl, '_blank', 'noopener,noreferrer');
+        }
+        setSubmitting(false);
         return;
       }
 
@@ -432,7 +540,7 @@ export function CheckoutPage() {
                       checked={paymentMethod === opt.id}
                       onChange={() => {
                         setPaymentMethod(opt.id as typeof paymentMethod);
-                        if (opt.id === 'UPI' && !paymentConfig.razorpayEnabled) {
+                        if (opt.id === 'UPI' && !paymentConfig.smepayEnabled && !paymentConfig.razorpayEnabled) {
                           openUpiTabNow();
                         }
                       }}
@@ -445,7 +553,43 @@ export function CheckoutPage() {
               })}
             </div>
 
-            {paymentMethod === 'UPI' && !paymentConfig.razorpayEnabled && (
+            {paymentMethod === 'UPI' && paymentConfig.smepayEnabled && (
+              <div className="text-xs text-[#38251D]/85 bg-[#FFF8EA] p-4 rounded-lg border border-[#C6A15B]/60 space-y-2.5">
+                <p>
+                  Clicking <strong>Pay Now</strong> automatically generates a unique SMEPay UPI payment order for your
+                  cart and opens secure checkout ({paymentConfig.smepayEnv === 'test' || paymentConfig.smepayEnv === 'staging' ? 'Test Mode' : 'Live'}).
+                </p>
+                {smepaySession && (
+                  <div className="p-3 rounded-lg bg-white border border-[#641B2E]/30 space-y-2">
+                    <div className="flex items-center gap-2 text-[#641B2E] font-semibold">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Order {smepaySession.orderNumber} — {smepaySession.statusText}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {smepaySession.paymentUrl && (
+                        <a
+                          href={smepaySession.paymentUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#234B38] text-[#FFF8EA] font-medium hover:bg-[#1a3829]"
+                        >
+                          Open SMEPay Checkout <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => verifySmepayStatusOnce(smepaySession.orderNumber)}
+                        className="px-3 py-1.5 rounded border border-[#641B2E] text-[#641B2E] font-medium hover:bg-[#641B2E]/10 cursor-pointer"
+                      >
+                        Verify Payment Status
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {paymentMethod === 'UPI' && !paymentConfig.smepayEnabled && !paymentConfig.razorpayEnabled && (
               <div className="text-xs text-[#38251D]/85 bg-[#FFF8EA] p-3.5 rounded-lg border border-[#C6A15B]/60 space-y-2">
                 <p>
                   Clicking <strong>Proceed to UPI Payment</strong> opens a dedicated secure UPI tab (Google Pay / PhonePe / Paytm QR) with a <strong>5-minute countdown timer</strong>.
@@ -522,6 +666,8 @@ export function CheckoutPage() {
               ? 'Processing Order...'
               : paymentMethod === 'COD'
               ? `Place Order (${formatINR(totalPayable)})`
+              : paymentMethod === 'UPI' && paymentConfig.smepayEnabled
+              ? `Pay Now (${formatINR(totalPayable)})`
               : paymentMethod === 'UPI' && !paymentConfig.razorpayEnabled
               ? `Proceed to UPI Payment (${formatINR(totalPayable)})`
               : `Pay ${formatINR(totalPayable)} via Razorpay`}

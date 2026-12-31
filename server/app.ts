@@ -16,7 +16,14 @@ initDatabase();
 const app = express();
 
 app.use(cors());
-app.use(express.json({ limit: '5mb' }));
+app.use(
+  express.json({
+    limit: '5mb',
+    verify: (req, _res, buf) => {
+      (req as express.Request & { rawBody?: string }).rawBody = buf.toString('utf8');
+    },
+  })
+);
 
 // Prevent CDN/browser caching on dynamic API responses
 app.use('/api', (_req, res, next) => {
